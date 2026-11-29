@@ -95,6 +95,8 @@ for f in GUIDES + ['c-kpv.html', 'p-kpv.html']:
                 j['@type'] = 'BlogPosting'; j['datePublished'] = PUB; j['dateModified'] = MOD
                 j['author'] = {'@type': 'Organization', 'name': 'RYXA Labs research desk', 'url': BASE + 'research.html'}
                 if f in FIGS: j['image'] = [BASE + p for p, _ in FIGS[f]] + [BASE + 'a/share.jpg']
+                sec = re.search(r'<h2 id="sources"[^>]*>Sources</h2><ul>(.*?)</ul>', t, re.S)
+                if sec: j['citation'] = list(dict.fromkeys(re.findall(r'href="(https?://[^"]+)"', sec.group(1))))
                 return '<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False) + '</script>'
             return m.group(0)
         t = re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, t, flags=re.S)
@@ -132,6 +134,8 @@ for f in GUIDES + ['c-kpv.html', 'p-kpv.html']:
             t2 = re.sub(pat, (r'\1' if pat.startswith('(<') else '') + ins.replace('\\', '\\\\'), t, count=1, flags=re.S)
             if t2 == t: print('LINK NOT PLACED', f, file=sys.stderr)
             t = t2
+    if is_guide and 'id="sources"' in t and 'Checked against' not in t:
+        t = t.replace(' · RYXA Labs research desk</p>', ' · RYXA Labs research desk · Checked against the <a href="#sources">primary sources</a> below</p>', 1)
     if t != o:
         open(f, 'w').write(t); changed.append(f)
 
