@@ -3,4 +3,84 @@ Allow: /
 Disallow: /cart.html
 Disallow: /checkout.html
 
+User-agent: GPTBot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: Googlebot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
+User-agent: CCBot
+Allow: /
+Disallow: /cart.html
+Disallow: /checkout.html
+
 Sitemap: https://ryxalabs.com/sitemap.xml
