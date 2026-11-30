@@ -834,4 +834,5 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 (function(){var el=document.getElementById('n8');if(!el)return;function t(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',weekday:'long',hour:'numeric',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=function(k){return (p.find(function(x){return x.type===k})||{}).value||''},d=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].indexOf(g('weekday')),h=(+g('hour'))%24,m=+g('minute');if(d<0)return;var left=14*60-(h*60+m),a,b;if(d<=3&&left>0){var H=Math.floor(left/60),M=left%60;a='Order in the next '+(H?H+' h ':'')+M+' min.';b='Packing starts today.'}else{a='Order now.';b='Packing starts '+(d<3?'tomorrow':'Monday')+'.'}el.innerHTML='<b></b><span></span>';el.firstChild.textContent=a;el.lastChild.textContent=b}catch(e){}}t();setInterval(t,30000)})();
 </script>
+<script src="store.js" defer></script>
 </body></html>

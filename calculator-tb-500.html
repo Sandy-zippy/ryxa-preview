@@ -850,4 +850,5 @@ wq.onclick=e=>{const b=e.target.closest('button');if(!b)return;ml.value=b.datase
 (function(){var ft=document.getElementById('ft');if(!ft)return;function set(k){cv.dataset.f=k;ft.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==k?'true':'false')})}
 ft.addEventListener('click',function(e){var t=e.target.closest('button');if(t)set(t.dataset.f)});var pb=cv.querySelector('button[aria-pressed="true"]');if(pb){var gs=[].slice.call(cv.querySelectorAll('.cg'));set(gs.indexOf(pb.closest('.cg')))}})();
 </script>
+<script src="store.js" defer></script>
 </body></html>
