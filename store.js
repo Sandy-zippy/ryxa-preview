@@ -115,8 +115,12 @@
         return;
       }
       busy(form, false);
-      // A network failure keeps the request id, so trying again cannot place a second order.
-      if (res.status !== 0 && res.status !== 409) forgetRequest();
+      // The order may exist when the answer was lost or the server failed part-way: keep the request id,
+      // so trying again returns that order instead of placing a second one. Forget it only when the
+      // server refused the details (a 4xx other than "already in progress"), since the cart may change.
+      var unsure = res.status === 0 || res.status >= 500 || res.ok;
+      if (!unsure && res.status !== 409) forgetRequest();
+      if (unsure) { err('We may already have your order. Check your email for an order confirmation before trying again, or call or text ' + PHONE + '.'); return; }
       var f = firstField(res);
       if (f) {
         var input = $(FIELD[f.key]);
@@ -209,13 +213,25 @@
       say(form, res.ok ? (res.json.message || form.dataset.demo) : msgOf(res));
     });
   }
+  /* The emailed link lands on members.html#signin=<user>.<token>. The token is spent only by this POST,
+   * so mail scanners that open links cannot use it up, and it never reaches server logs. */
+  function linkSignin(signinForm) {
+    var m = /^#signin=(\d+)\.([a-f0-9]{64})$/.exec(location.hash);
+    if (!m) return Promise.resolve(false);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    return call('/members/signin', { method: 'POST', body: { u: Number(m[1]), t: m[2] } }).then(function (r) {
+      if (!r.ok) say(signinForm, r.status === 0 || r.status >= 500 ? msgOf(r) : 'That sign-in link has expired or was already used. Enter your email for a new one.');
+      return r.ok;
+    });
+  }
   function membersPage(signinForm) {
     var q = new URLSearchParams(location.search).get('signin');
     if (q === 'expired') say(signinForm, 'That sign-in link has expired or was already used. Enter your email for a new one.');
-    call('/members/me').then(function (res) {
+    linkSignin(signinForm).then(function (justIn) { if (justIn) q = 'ok'; return call('/members/me'); }).then(function (res) {
       if (!res.ok || !res.json.signed_in) return;
       call('/coas').then(function (c) {
-        var rows = c.ok && Array.isArray(c.json) ? c.json : [];
+        var failed = !c.ok || !Array.isArray(c.json);
+        var rows = failed ? [] : c.json;
         var sec = document.createElement('section');
         sec.className = 'sec';
         sec.id = 'reports';
@@ -224,7 +240,8 @@
             rows.map(function (x) {
               return '<tr><td>' + esc(x.product) + '</td><td class="mono">' + esc(x.lot) + '</td><td>' + (x.lab === 'local' ? 'Independent lab' : 'Manufacturer') + '</td><td>' + esc(x.purity ? x.purity + '%' : '') + '</td><td>' + esc(x.tested) + '</td><td>' +
                 (x.has_pdf ? '<a href="' + API + '/coas/' + encodeURIComponent(x.id) + '/file" target="_blank" rel="noopener">Open PDF</a>' : '') + '</td></tr>';
-            }).join('') + '</tbody></table></div>' : '<p>No reports are posted yet. We email members when a lot lands.</p>') +
+            }).join('') + '</tbody></table></div>' : failed ? '<p role="alert">' + esc(msgOf(c, 'We could not load your reports right now. Refresh the page, or call or text ' + PHONE + '.')) + '</p>'
+            : '<p>No reports are posted yet. We email members when a lot lands.</p>') +
           '<p><button class="btn btn-ink" type="button" id="so">Sign out</button></p>';
         var main = document.querySelector('main') || document.body;
         main.insertBefore(sec, main.firstChild);
