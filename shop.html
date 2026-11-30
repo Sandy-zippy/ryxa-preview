@@ -847,4 +847,5 @@ sh.addEventListener('click',e=>{const it=e.target.closest('.it3');if(!it)return;
  if(e.target.closest('.addb')){const i=+(it.dataset.i||0),l=a.firstChild.textContent;Cart.add(p[0],N[i]);a.classList.add('ok');a.firstChild.textContent='Added';setTimeout(()=>{a.classList.remove('ok');a.firstChild.textContent=l},1100)}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1).toUpperCase();if(FAM.some(f=>f[0]===h)){fam=h;draw();document.getElementById(h.toLowerCase()).scrollIntoView()}});
 draw();</script>
+<script src="store.js" defer></script>
 </body></html>

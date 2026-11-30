@@ -843,4 +843,5 @@ function draw(){const c=Cart.get(),k=Object.keys(c).filter(s=>BY[s]);
  xs.innerHTML=pick.length?'<h2>'+(k.length?(free?'One more vial and this order ships free.':'More from '+fn+'.'):'Three good places to start.')+'<span>Add one without leaving the cart.</span></h2><div class="list">'+pick.map(p=>'<div class="it2x"><a class="it2" href="p-'+p[0]+'.html"><img src="v/'+p[4]+'.webp" alt="" loading="lazy"><h3>'+p[1]+'<small>'+p[2]+'</small></h3><span class="pr">$'+p[5][0]+'<small>$'+p[5][1]+' at 5, $'+p[5][2]+' at 10</small></span></a><button class="btn btn-ink" type="button" data-qa="'+p[0]+'">Add $'+p[5][0]+'</button></div>').join('')+'</div>':''}
 box.onclick=e=>{const u=e.target.closest('.up');if(u){Cart.put(u.dataset.s,+u.dataset.to);draw();return}const b=e.target.closest('button[data-s]');if(!b)return;Cart.put(b.dataset.s,(Cart.get()[b.dataset.s]||0)+ +b.dataset.d);draw()};
 document.addEventListener('rx:cart',draw);draw();</script>
+<script src="store.js" defer></script>
 </body></html>

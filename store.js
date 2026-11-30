@@ -1,0 +1,320 @@
+/* RYXA store connector: wires the site's forms to the store backend at /store.
+ * On the GitHub preview (or a file:// copy) it does nothing, so the pages keep their demo behaviour.
+ * It listens for form submits in the capture phase and stops them before the pages' demo handlers run. */
+(function () {
+  'use strict';
+  if (location.protocol === 'file:' || /\.github\.io$/.test(location.hostname)) return;
+
+  var API = '/store/wp-json/ryxa/v1';
+  var PHONE = '672-230-3023';
+  var OFFLINE = 'We could not reach the store. Check your connection and try again, or call or text ' + PHONE + '.';
+
+  function call(path, opt) {
+    opt = opt || {};
+    var init = { method: opt.method || 'GET', credentials: 'same-origin', headers: { Accept: 'application/json' } };
+    if (opt.body) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(opt.body); }
+    return fetch(API + path, init).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, json: j || {} }; });
+    }, function () { return { ok: false, status: 0, json: { message: OFFLINE } }; });
+  }
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function msgOf(res, fallback) {
+    if (res.status === 429) return 'Too many tries from this connection. Wait a few minutes and try again.';
+    return (res.json && res.json.message) || fallback || OFFLINE;
+  }
+  function firstField(res) {
+    var f = res.json && res.json.data && res.json.data.fields;
+    if (!f) return null;
+    var k = Object.keys(f)[0];
+    return k ? { key: k, text: f[k] } : null;
+  }
+  function busy(form, on) {
+    var b = form.querySelector('button[type=submit],button:not([type])');
+    if (!b) return;
+    if (on) { b.dataset.label = b.textContent; b.disabled = true; b.setAttribute('aria-busy', 'true'); }
+    else { b.disabled = false; b.removeAttribute('aria-busy'); }
+  }
+  /* Where a demo form shows its answer: its [data-ok] node, or one next to it, or a new one after the form. */
+  function okNode(form) {
+    var o = form.querySelector('[data-ok]') || (form.parentNode && form.parentNode.querySelector('[data-ok]'));
+    if (!o) {
+      o = document.createElement('p');
+      o.className = 'note';
+      o.setAttribute('data-ok', '');
+      o.setAttribute('role', 'status');
+      form.insertAdjacentElement('afterend', o);
+    }
+    return o;
+  }
+  function say(form, text) { var o = okNode(form); o.textContent = text; o.hidden = false; }
+  /* A hidden field people never see; bots that fill every input are refused by the server. */
+  function honeypot(form) {
+    if (form.querySelector('input[name=website]')) return;
+    var i = document.createElement('input');
+    i.type = 'text'; i.name = 'website'; i.tabIndex = -1; i.autocomplete = 'off'; i.setAttribute('aria-hidden', 'true');
+    i.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+    form.appendChild(i);
+  }
+  function trap(form) { return (form.querySelector('input[name=website]') || {}).value || ''; }
+  function emailIn(form) { var e = form.querySelector('input[type=email]'); return e ? e.value.trim() : ''; }
+  function invalid(form) {
+    if (form.checkValidity()) return false;
+    form.reportValidity();
+    return true;
+  }
+
+  /* ---------- Checkout ---------- */
+  var FIELD = { name: 'k1', email: 'k2', address: 'k3', city: 'k4', province: 'k5', postal: 'k6', phone: 'k7' };
+  function cart() { try { return JSON.parse(localStorage.getItem('rx_cart')) || {}; } catch (e) { return window.__c || {}; } }
+  function requestId() {
+    var k = 'rx_rid', id = null;
+    try { id = sessionStorage.getItem(k); } catch (e) {}
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+      try { sessionStorage.setItem(k, id); } catch (e) {}
+    }
+    return id;
+  }
+  function forgetRequest() { try { sessionStorage.removeItem('rx_rid'); } catch (e) {} }
+
+  function checkout(form) {
+    var ce = $('ce');
+    function err(t) { ce.hidden = false; ce.textContent = t; }
+    var c = cart();
+    var items = Object.keys(c).filter(function (s) { return c[s] > 0; }).map(function (s) { return { slug: s, qty: c[s] }; });
+    if (!items.length) { err('Your cart is empty.'); return; }
+    var bad = form.querySelector(':invalid');
+    if (bad) {
+      var label = bad.labels && bad.labels[0] ? bad.labels[0].firstChild.textContent.trim().toLowerCase() : 'this field';
+      err(bad.type === 'checkbox' ? 'Tick the box to confirm you are 19 or older, in Canada, and buying for research.' : 'Check ' + label + '.' + (bad.title ? ' ' + bad.title + '.' : ''));
+      bad.focus();
+      return;
+    }
+    var pays = form.querySelectorAll('input[name=pay]');
+    var tick = form.querySelector('input[type=checkbox][required]');
+    var body = {
+      request_id: requestId(),
+      items: items,
+      customer: { name: val('k1'), email: val('k2'), address: val('k3'), city: val('k4'), province: val('k5'), postal: val('k6'), phone: val('k7') },
+      ship: form.elements.ship && form.elements.ship.value === 'e' ? 'express' : 'standard',
+      pay: pays[1] && pays[1].checked ? 'btcpay' : 'etransfer',
+      consent: !!(tick && tick.checked),
+      website: trap(form)
+    };
+    Object.keys(FIELD).forEach(function (k) { var e = $(FIELD[k]); if (e) e.removeAttribute('aria-invalid'); });
+    ce.hidden = true;
+    busy(form, true);
+    call('/orders', { method: 'POST', body: body }).then(function (res) {
+      if (res.ok && res.json.id) {
+        forgetRequest();
+        try { localStorage.setItem('rx_cart', '{}'); } catch (e) {}
+        var url = res.json.pay && res.json.pay.url;
+        location.href = url || '/order.html?id=' + encodeURIComponent(res.json.id) + '&key=' + encodeURIComponent(res.json.key);
+        return;
+      }
+      busy(form, false);
+      // The order may exist when the answer was lost or the server failed part-way: keep the request id,
+      // so trying again returns that order instead of placing a second one. Forget it only when the
+      // server refused the details (a 4xx other than "already in progress"), since the cart may change.
+      var unsure = res.status === 0 || res.status >= 500 || res.ok;
+      if (!unsure && res.status !== 409) forgetRequest();
+      if (unsure) { err('We may already have your order. Check your email for an order confirmation before trying again, or call or text ' + PHONE + '.'); return; }
+      var f = firstField(res);
+      if (f) {
+        var input = $(FIELD[f.key]);
+        if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
+        err(f.text);
+        return;
+      }
+      err(msgOf(res, 'We could not place the order. Try again, or call or text ' + PHONE + '.'));
+    });
+  }
+
+  /* ---------- Order status page (/order.html?id=&key=) ---------- */
+  function money(s) { return '$' + s; }
+  function orderPage(box) {
+    var q = new URLSearchParams(location.search);
+    var id = q.get('id'), key = q.get('key');
+    if (!id || !key) { box.innerHTML = '<p>Open this page from the link in your order email.</p>'; return; }
+    call('/orders/' + encodeURIComponent(id) + '?key=' + encodeURIComponent(key)).then(function (res) {
+      if (!res.ok) { box.innerHTML = '<p>' + esc(msgOf(res, 'We could not find that order.')) + ' Call or text ' + PHONE + '.</p>'; return; }
+      var o = res.json, p = o.pay || {}, h = '';
+      h += '<p class="st"><b>Order ' + esc(o.number) + '</b> <span>' + esc(o.label) + '</span></p>';
+      if (p.method === 'etransfer' && p.email) {
+        h += '<div class="pay-box"><h2>Send your Interac e-Transfer</h2><dl>' +
+          '<div><dt>Send to</dt><dd class="mono">' + esc(p.email) + '</dd></div>' +
+          '<div><dt>Amount</dt><dd>' + esc(money(p.amount)) + '</dd></div>' +
+          '<div><dt>Message</dt><dd class="mono">' + esc(p.message) + '</dd></div></dl>' +
+          '<p>Put the message in exactly as shown, so we match your payment to this order. We pack it once the payment lands.' +
+          (p.cancel_hours ? ' Unpaid orders are cancelled after ' + esc(p.cancel_hours) + ' hours.' : '') + '</p></div>';
+      }
+      if (p.method === 'btcpay' && p.url) {
+        h += '<p><a class="btn btn-ink" href="' + esc(p.url) + '">Pay in Bitcoin</a></p>';
+      }
+      if (o.tracking && o.tracking.url) {
+        h += '<p>Shipped with ' + esc(o.tracking.carrier) + '. <a href="' + esc(o.tracking.url) + '" rel="noopener">Track parcel ' + esc(o.tracking.number) + '</a></p>';
+      }
+      h += '<dl class="lines">' + (o.items || []).map(function (i) {
+        return '<div><dt>' + esc(i.name) + ' × ' + esc(i.qty) + '</dt><dd>' + esc(money(i.total)) + '</dd></div>';
+      }).join('') +
+        '<div><dt>Shipping</dt><dd>' + esc(Number(o.shipping) ? money(o.shipping) : 'Free') + '</dd></div>' +
+        '<div class="tot"><dt>Total</dt><dd>' + esc(money(o.total)) + '</dd></div></dl>';
+      h += '<p>Questions? Call or text ' + PHONE + '. A person answers.</p>';
+      box.innerHTML = h;
+    });
+  }
+
+  /* ---------- Lot lookup (lab-results.html) ---------- */
+  function lot(form) {
+    var i = $('lot'), m = $('msg'), r = $('rec');
+    var v = i.value.trim().toUpperCase();
+    if (!v) { m.textContent = 'Type the lot number from your label.'; return; }
+    m.textContent = 'Looking up ' + v + '…';
+    busy(form, true);
+    call('/lots/' + encodeURIComponent(v)).then(function (res) {
+      busy(form, false);
+      if (!res.ok) {
+        if (r) r.classList.add('off');
+        m.textContent = res.status === 404 ? "We can't find lot " + v + '. Check the label, or call or text ' + PHONE + '.' : msgOf(res);
+        return;
+      }
+      var d = res.json;
+      if (r) {
+        var img = r.querySelector('.hd img'), b = r.querySelector('.hd b'), s = r.querySelector('.hd span'), dd = r.querySelectorAll('dl dd');
+        if (img && d.slug) img.src = 'v/' + d.slug + '.webp';
+        if (b) b.textContent = d.product;
+        if (s) s.textContent = 'Lot ' + d.lot;
+        if (dd[0]) dd[0].textContent = d.product;
+        if (dd[1]) dd[1].textContent = d.lot;
+        if (dd[4] && d.reports) dd[4].textContent = d.reports.length > 1 ? 'Two: manufacturer and independent lab' : 'One on file so far';
+        r.classList.remove('off');
+      }
+      m.textContent = 'Found. ' + d.product + '.';
+    });
+  }
+
+  /* ---------- Members ---------- */
+  function join(form) {
+    if (invalid(form)) return;
+    var tick = form.querySelector('input[type=checkbox]');
+    busy(form, true);
+    call('/members/apply', { method: 'POST', body: { email: emailIn(form), consent: tick ? tick.checked : undefined, website: trap(form) } }).then(function (res) {
+      busy(form, false);
+      say(form, res.ok ? (res.json.message || form.dataset.demo) : msgOf(res));
+    });
+  }
+  function signinLink(form) {
+    if (invalid(form)) return;
+    busy(form, true);
+    call('/members/link', { method: 'POST', body: { email: emailIn(form), website: trap(form) } }).then(function (res) {
+      busy(form, false);
+      say(form, res.ok ? (res.json.message || form.dataset.demo) : msgOf(res));
+    });
+  }
+  /* The emailed link lands on members.html#signin=<user>.<token>. The token is spent only by this POST,
+   * so mail scanners that open links cannot use it up, and it never reaches server logs. */
+  function linkSignin(signinForm) {
+    var m = /^#signin=(\d+)\.([a-f0-9]{64})$/.exec(location.hash);
+    if (!m) return Promise.resolve(false);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    return call('/members/signin', { method: 'POST', body: { u: Number(m[1]), t: m[2] } }).then(function (r) {
+      if (!r.ok) say(signinForm, r.status === 0 || r.status >= 500 ? msgOf(r) : 'That sign-in link has expired or was already used. Enter your email for a new one.');
+      return r.ok;
+    });
+  }
+  function membersPage(signinForm) {
+    var q = new URLSearchParams(location.search).get('signin');
+    if (q === 'expired') say(signinForm, 'That sign-in link has expired or was already used. Enter your email for a new one.');
+    linkSignin(signinForm).then(function (justIn) { if (justIn) q = 'ok'; return call('/members/me'); }).then(function (res) {
+      if (!res.ok || !res.json.signed_in) return;
+      call('/coas').then(function (c) {
+        var failed = !c.ok || !Array.isArray(c.json);
+        var rows = failed ? [] : c.json;
+        var sec = document.createElement('section');
+        sec.className = 'sec';
+        sec.id = 'reports';
+        sec.innerHTML = '<div class="head"><h2>Your lab reports.<span>Signed in' + (res.json.name ? ' as ' + esc(res.json.name) : '') + '.</span></h2></div>' +
+          (rows.length ? '<div class="tbl"><table><thead><tr><th>Compound</th><th>Lot</th><th>Lab</th><th>Purity</th><th>Tested</th><th></th></tr></thead><tbody>' +
+            rows.map(function (x) {
+              return '<tr><td>' + esc(x.product) + '</td><td class="mono">' + esc(x.lot) + '</td><td>' + (x.lab === 'local' ? 'Independent lab' : 'Manufacturer') + '</td><td>' + esc(x.purity ? x.purity + '%' : '') + '</td><td>' + esc(x.tested) + '</td><td>' +
+                (x.has_pdf ? '<a href="' + API + '/coas/' + encodeURIComponent(x.id) + '/file" target="_blank" rel="noopener">Open PDF</a>' : '') + '</td></tr>';
+            }).join('') + '</tbody></table></div>' : failed ? '<p role="alert">' + esc(msgOf(c, 'We could not load your reports right now. Refresh the page, or call or text ' + PHONE + '.')) + '</p>'
+            : '<p>No reports are posted yet. We email members when a lot lands.</p>') +
+          '<p><button class="btn btn-ink" type="button" id="so">Sign out</button></p>';
+        if (!$('rx-reports-css')) {
+          var st = document.createElement('style');
+          st.id = 'rx-reports-css';
+          st.textContent = '#reports .tbl{overflow-x:auto;margin:8px 0 28px}#reports table{width:100%;border-collapse:collapse;font-size:15px}' +
+            '#reports th{font:600 12px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B6E75;text-align:left;padding:0 18px 12px 0;border-bottom:1px solid rgba(18,19,22,.18)}' +
+            '#reports td{padding:16px 18px 16px 0;border-bottom:1px solid rgba(18,19,22,.1);vertical-align:middle;white-space:nowrap}' +
+            '#reports td.mono{font-family:"IBM Plex Mono",monospace;font-size:14px}#reports td a{color:#121316;font-weight:600;text-decoration:underline;text-decoration-color:#233766;text-underline-offset:4px}';
+          document.head.appendChild(st);
+        }
+        var main = document.querySelector('main') || document.body;
+        main.insertBefore(sec, main.firstChild);
+        $('so').addEventListener('click', function () { call('/members/signout', { method: 'POST' }).then(function () { location.href = location.pathname; }); });
+        if (q === 'ok') sec.scrollIntoView();
+      });
+    });
+  }
+
+  /* ---------- Contact and institutions ---------- */
+  function contact(form, kind) {
+    if (invalid(form)) return;
+    var tick = form.querySelector('input[type=checkbox]');
+    var body = kind === 'institution'
+      ? { kind: kind, organisation: val('i1'), department: val('i2'), name: val('i3'), email: val('i4'), message: val('i5'), consent: !!(tick && tick.checked) }
+      : { kind: kind, name: val('c1'), email: val('c2'), reference: val('c3'), message: val('c4') };
+    body.website = trap(form);
+    busy(form, true);
+    call('/contact', { method: 'POST', body: body }).then(function (res) {
+      busy(form, false);
+      say(form, res.ok ? (res.json.message || form.dataset.demo) : (firstField(res) || {}).text || msgOf(res));
+      if (res.ok) form.reset();
+    });
+  }
+
+  /* ---------- Notify me (any form with data-notify="<product slug>") ---------- */
+  function notify(form) {
+    if (invalid(form)) return;
+    busy(form, true);
+    call('/notify', { method: 'POST', body: { email: emailIn(form), slug: form.dataset.notify } }).then(function (res) {
+      busy(form, false);
+      say(form, res.ok ? res.json.message : msgOf(res));
+    });
+  }
+
+  function route(form) {
+    if (form.id === 'co') return checkout;
+    if (form.id === 'find') return lot;
+    if (form.hasAttribute('data-notify')) return notify;
+    if (!form.hasAttribute('data-demo')) return null;
+    if (form.querySelector('#si')) return signinLink;
+    if (form.querySelector('#c1')) return function (f) { contact(f, 'contact'); };
+    if (form.querySelector('#i1')) return function (f) { contact(f, 'institution'); };
+    if (form.querySelector('input[type=email]')) return join;
+    return null;
+  }
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target, fn = form && form.tagName === 'FORM' ? route(form) : null;
+    if (!fn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    fn(form);
+  }, true);
+
+  function start() {
+    Array.prototype.forEach.call(document.forms, function (f) { if (route(f) && f.id !== 'find') honeypot(f); });
+    var box = $('ord');
+    if (box) orderPage(box);
+    var si = $('si');
+    if (si && si.form) membersPage(si.form);
+    // lab-results.html?lot=…: the page's own script ran its demo lookup before this file loaded; run the real one.
+    var find = $('find');
+    if (find && new URLSearchParams(location.search).get('lot')) lot(find);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
