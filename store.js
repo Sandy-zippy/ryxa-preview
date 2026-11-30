@@ -243,6 +243,15 @@
             }).join('') + '</tbody></table></div>' : failed ? '<p role="alert">' + esc(msgOf(c, 'We could not load your reports right now. Refresh the page, or call or text ' + PHONE + '.')) + '</p>'
             : '<p>No reports are posted yet. We email members when a lot lands.</p>') +
           '<p><button class="btn btn-ink" type="button" id="so">Sign out</button></p>';
+        if (!$('rx-reports-css')) {
+          var st = document.createElement('style');
+          st.id = 'rx-reports-css';
+          st.textContent = '#reports .tbl{overflow-x:auto;margin:8px 0 28px}#reports table{width:100%;border-collapse:collapse;font-size:15px}' +
+            '#reports th{font:600 12px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B6E75;text-align:left;padding:0 18px 12px 0;border-bottom:1px solid rgba(18,19,22,.18)}' +
+            '#reports td{padding:16px 18px 16px 0;border-bottom:1px solid rgba(18,19,22,.1);vertical-align:middle;white-space:nowrap}' +
+            '#reports td.mono{font-family:"IBM Plex Mono",monospace;font-size:14px}#reports td a{color:#121316;font-weight:600;text-decoration:underline;text-decoration-color:#233766;text-underline-offset:4px}';
+          document.head.appendChild(st);
+        }
         var main = document.querySelector('main') || document.body;
         main.insertBefore(sec, main.firstChild);
         $('so').addEventListener('click', function () { call('/members/signout', { method: 'POST' }).then(function () { location.href = location.pathname; }); });
