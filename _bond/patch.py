@@ -22,7 +22,7 @@ BOND_MAIN = '''<main id="main">
 <section class="sec bone fwide"><div class="head"><h2>Two tiers.<span>Set by your own orders.</span></h2><p class="lede">Every new account starts as a Member. Reach $1,000 of product in 12 months and you move up to Preferred on your own. Nothing to apply for.</p></div><div class="tscroll"><table class="ftab"><thead><tr><th></th><th>Member</th><th>Preferred</th><th>Labs and institutions</th></tr></thead><tbody>
 <tr><th>How to join</th><td>Free account. 19+ and research use declared.</td><td>Automatic at $1,000 of product in 12 months</td><td><a href="institutions.html#apply">Apply for an account</a></td></tr>
 <tr><th>Bond Credit back</th><td class="mono">5% of product subtotal</td><td class="mono">10% of product subtotal</td><td>None. Wholesale pricing instead.</td></tr>
-<tr><th>Shipping</th><td>Free insulated shipping on your first order, then on orders over $200</td><td>Free insulated shipping on every order</td><td>Quoted</td></tr>
+<tr><th>Shipping</th><td>Free shipping on your first order, then on orders over $200</td><td>Free shipping on every order</td><td>Quoted</td></tr>
 <tr><th>Link a Lab</th><td>Yes</td><td>Yes</td><td>No</td></tr>
 <tr><th>Lot access</th><td>Restock and new-lot emails</td><td>48-hour early access to new lots. Hold up to 10 vials of one lot for 30 days.</td><td>One lot reserved for a whole study</td></tr>
 <tr><th>Support</th><td>Email, call or text</td><td>Same business day reply from sales@ryxalabs.com</td><td>Direct contact</td></tr>
@@ -79,8 +79,8 @@ for f in glob.glob('*.html') + ['sitemap.xml', 'llms.txt']:
 f = 'index.html'; t = rd(f); o = t
 OLD_H = re.compile(r'<h2>Bring a colleague\.<span>You both get credit\.</span></h2>.*?</p></div><div class="vis"><video src="h/s10\.mp4"', re.S)
 NEW_H = ('<h2>RYXA Bond.<span>Rewards for researchers who reorder.</span></h2><p class="lede">Free to join. Every order earns credit toward the next one, and the price list stays the same for everyone.</p>'
-         '<ol class="num"><li><b>Member, free</b><span>5% back in Bond Credit on every order. Free insulated shipping on your first.</span></li>'
-         '<li><b>Preferred, at $1,000 a year</b><span>10% back, free insulated shipping on every order, early access to new lots and 30-day lot holds.</span></li>'
+         '<ol class="num"><li><b>Member, free</b><span>5% back in Bond Credit on every order. Free shipping on your first.</span></li>'
+         '<li><b>Preferred, at $1,000 a year</b><span>10% back, free shipping on every order, early access to new lots and 30-day lot holds.</span></li>'
          '<li><b>Link a Lab</b><span>Introduce another researcher. They get $25 off a first order of $150 or more, and you get $25 in credit.</span></li></ol>'
          '<p class="acts"><a class="btn btn-bone" href="members.html#join">Join free</a><a class="ul" href="bond.html">How RYXA Bond works</a></p>'
          '<p class="fine" style="margin-top:14px">Credit has no cash value and expires after 12 months. For laboratory research use only. 19+. <a class="ul" href="bond.html#terms">Full program terms</a></p></div><div class="vis"><video src="h/s10.mp4"')
@@ -93,7 +93,7 @@ wr(f, t, o)
 # ---------- 4. members page ----------
 f = 'members.html'; t = rd(f); o = t
 t = t.replace('<strong>Credit</strong><span><h3>A link to bring a colleague</h3><p>When they order, you both get credit. <a href="bond.html">See how it works</a></p>',
-              '<strong>Credit</strong><span><h3>RYXA Bond</h3><p>5% back in Bond Credit on every order, free insulated shipping on your first, and a link to introduce another researcher. <a href="bond.html">See how it works</a></p>')
+              '<strong>Credit</strong><span><h3>RYXA Bond</h3><p>5% back in Bond Credit on every order, free shipping on your first, and a link to introduce another researcher. <a href="bond.html">See how it works</a></p>')
 JOIN_OLD = '<button class="btn btn-ink" type="submit">Join free</button></form><p class="note" data-ok hidden></p><p class="note">19+, Canada only. Unsubscribe any time.</p>'
 JOIN_NEW = ('<button class="btn btn-ink" type="submit">Join free</button><label class="ck" style="flex-basis:100%;margin-top:14px"><input type="checkbox" required><span>I am 19 or older, in Canada, and joining for laboratory research use only.</span></label></form>'
             '<p class="note" data-ok hidden></p><p class="note">Unsubscribe any time. Membership includes <a href="bond.html">RYXA Bond</a>.</p>')
@@ -153,7 +153,7 @@ t = t.replace('<h3>Standard</h3><p>Free on orders over $200.</p>',
 wr(f, t, o)
 
 # ---------- 9. RYXA15 kept (Rochelle's postcard code): soften "no codes", add it to the program ----------
-ROW_SHIP = '<tr><th>Shipping</th><td>Free insulated shipping on your first order, then on orders over $200</td><td>Free insulated shipping on every order</td><td>Quoted</td></tr>'
+ROW_SHIP = '<tr><th>Shipping</th><td>Free shipping on your first order, then on orders over $200</td><td>Free shipping on every order</td><td>Quoted</td></tr>'
 ROW_CODE = '<tr><th>Postcard code</th><td>RYXA15 in your first parcel: 15% off your second order</td><td>Same, if not used yet</td><td>No</td></tr>'
 COMBO_OLD = 'It cannot be combined with a coupon code such as RYXA15, Friends &amp; Family pricing or wholesale pricing on the same order.'
 COMBO_NEW = 'It cannot be combined with a coupon code such as RYXA15, Friends &amp; Family pricing or wholesale pricing on the same order.'

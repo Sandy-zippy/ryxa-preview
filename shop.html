@@ -750,6 +750,28 @@ select.cin option{color:#121316}.cin:focus{outline:0;border-color:var(--tint)}
 .ftabs button{font-size:14px;padding-right:0;margin-right:18px}.calc2 .chips{border-top:0;margin-top:0;padding-top:0}
 @media(max-width:820px){.trb .an text{font-size:46px}.trb .an text.s{font-size:36px}}
 dl dd,dl dd.mono,.seq{min-width:0;overflow-wrap:anywhere}dl>div{min-width:0}
+
+/* sold-out list (beyond the launch 19) */
+.sold{grid-column:1/-1;margin-top:8px;border-top:1px solid var(--ink);padding-top:20px}
+.sold h3{display:flex;align-items:baseline;gap:10px;font-size:19px;font-weight:600}
+.sold h3 span{font:400 13px 'IBM Plex Mono',monospace;color:#5d6069}
+.sold>p{margin:6px 0 14px;color:#3a3c42;font-size:15px}
+.sold ul{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(20px,2.6vw,40px)}
+.sold li{border-bottom:1px solid var(--line-b);break-inside:avoid}
+.sold summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:10px;padding:13px 0;cursor:pointer;list-style:none}
+.sold summary::-webkit-details-marker{display:none}
+.sold summary::before,.sold summary::after{content:none;display:none}
+.sold summary b{font-weight:600;font-size:16px}
+.sold summary small{font:400 13px 'IBM Plex Mono',monospace;color:#5d6069}
+.sold summary em{font:500 11px 'IBM Plex Mono',monospace;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:#5d6069;border:1px solid var(--line-b);border-radius:3px;padding:2px 6px}
+.sold summary .nm{font-size:14px;font-weight:500;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:4px}
+.sold details[open] summary .nm{text-decoration-color:var(--ink)}
+.sold form{display:flex;gap:8px;padding:0 0 14px}
+.sold input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:4px;font:400 15px Inter;background:#fff;color:var(--ink)}
+.sold button{height:44px;padding:0 16px;border:0;border-radius:4px;background:var(--ink);color:var(--bone);font:500 14px Inter;cursor:pointer}
+.sold button[disabled]{opacity:.6}
+.sold .note{margin:-6px 0 14px;font-size:14px;color:#3a3c42}
+@media (max-width:760px){.sold ul{columns:1}}
 </style></head><body class="fsbp">
 <a class="skip" href="#main">Skip to the page</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mol" viewBox="-30 -24 60 58"><g stroke="#A3A6AD" stroke-linecap="round"><path d="M0 0L-17 -11" stroke-width="3.2"/><path d="M0 0L16 -10" stroke-width="3.2"/><path d="M0 0L0 17" stroke-width="3.2"/><path d="M0 17L9 26" stroke-width="2.2"/></g><circle cx="-17" cy="-11" r="7.4" fill="#F5F3EE"/><circle cx="16" cy="-10" r="6.4" fill="#9AA8CF"/><circle cx="0" cy="17" r="7" fill="#F5F3EE"/><circle cx="9" cy="26" r="3.8" fill="#A3A6AD"/><circle cx="0" cy="0" r="9.2" fill="#9AA8CF"/></symbol></svg>
@@ -789,7 +811,7 @@ const P=[
 ["retatrutide","Retatrutide","10 mg","RX-02","retatrutide",[120,110,100]],["tesamorelin","Tesamorelin","10 mg","RX-02","tesamorelin",[120,110,100]],["cjc-1295-dac","CJC-1295 with DAC","5 mg","RX-02","cjcdac-5mg",[120,110,100]],["cjc-1295-no-dac","CJC-1295 no DAC","10 mg","RX-02","cjc-1295-no-dac",[60,55,50]],["mots-c","MOTS-c","10 mg","RX-02","mots-c",[70,65,60]],["nad","NAD+","500 mg","RX-02","nad",[90,80,70]],["epitalon","Epitalon","10 mg","RX-02","epitalon",[65,60,55]],
 ["semax","Semax","10 mg","RX-03","semax",[60,50,40]],["selank","Selank","10 mg","RX-03","selank",[70,60,50]],["dsip","DSIP","10 mg","RX-03","dsip",[75,70,65]],
 ["ghk-cu","GHK-Cu","50 mg","RX-04","ghk-cu",[70,65,60]],["mt-2","MT-2","10 mg","RX-04",null,[65,60,55]],["pt-141","PT-141","10 mg","RX-04",null,[65,60,55]]];
-const SOON=[["VIP","RX-01"],["Kisspeptin","RX-04"],["AHK-Cu","RX-04"]];
+const SOLD=[["ara-290-10-mg","ARA-290","10 mg","RX-01"],["bpc-157-20-mg","BPC-157","20 mg","RX-01"],["cartalax-20-mg","Cartalax","20 mg","RX-01"],["kpv-20-mg","KPV","20 mg","RX-01"],["ll-37-5-mg","LL-37","5 mg","RX-01"],["thymosin-alpha-1-10-mg","Thymosin Alpha-1","10 mg","RX-01"],["tb-500-20-mg","TB-500","20 mg","RX-01"],["thymalin-10-mg","Thymalin","10 mg","RX-01"],["vip-5-mg","VIP","5 mg","RX-01"],["5-amino-1mq-50-mg","5-Amino-1MQ","50 mg","RX-02"],["5-amino-1mq-5-mg","5-Amino-1MQ","5 mg","RX-02"],["aod-9604-10-mg","AOD-9604","10 mg","RX-02"],["aod-9604-5-mg","AOD-9604","5 mg","RX-02"],["cjc-1295-with-dac-5-mg","CJC-1295 with DAC","5 mg","RX-02"],["cjc-1295-ipamorelin-10-mg","CJC-1295 + Ipamorelin","10 mg","RX-02"],["cjc-1295-ipamorelin-20-mg","CJC-1295 + Ipamorelin","20 mg","RX-02"],["epitalon-50-mg","Epitalon","50 mg","RX-02"],["ghrp-6-10-mg","GHRP-6","10 mg","RX-02"],["glutathione-1500-mg","Glutathione","1500 mg","RX-02"],["hexarelin-5-mg","Hexarelin","5 mg","RX-02"],["igf-1-des-1-mg","IGF-1 DES","1 mg","RX-02"],["igf-1-lr3-1-mg","IGF-1 LR3","1 mg","RX-02"],["ipamorelin-10-mg","Ipamorelin","10 mg","RX-02"],["mots-c-20-mg","MOTS-c","20 mg","RX-02"],["mots-c-40-mg","MOTS-c","40 mg","RX-02"],["nad-1000-mg","NAD+","1000 mg","RX-02"],["nad-600-mg","NAD+","600 mg","RX-02"],["sermorelin-10-mg","Sermorelin","10 mg","RX-02"],["sermorelin-5-mg","Sermorelin","5 mg","RX-02"],["slu-pp-332-5-mg","SLU-PP-332","5 mg","RX-02"],["ss-31-10-mg","SS-31","10 mg","RX-02"],["ss-31-50-mg","SS-31","50 mg","RX-02"],["tesamorelin-15-mg","Tesamorelin","15 mg","RX-02"],["tesamorelin-20-mg","Tesamorelin","20 mg","RX-02"],["tesamorelin-5-mg","Tesamorelin","5 mg","RX-02"],["dsip-15-mg","DSIP","15 mg","RX-03"],["dsip-5-mg","DSIP","5 mg","RX-03"],["pinealon-10-mg","Pinealon","10 mg","RX-03"],["pinealon-20-mg","Pinealon","20 mg","RX-03"],["selank-20-mg","Selank","20 mg","RX-03"],["selank-5-mg","Selank","5 mg","RX-03"],["semax-20-mg","Semax","20 mg","RX-03"],["semax-30-mg","Semax","30 mg","RX-03"],["ahk-cu-100-mg","AHK-Cu","100 mg","RX-04"],["ghk-cu-100-mg","GHK-Cu","100 mg","RX-04"],["kisspeptin-10-mg","Kisspeptin","10 mg","RX-04"],["kisspeptin-5-mg","Kisspeptin","5 mg","RX-04"]];
 const BY=Object.fromEntries(P.map(p=>[p[0],p]));
 const tierOf=n=>n>=10?2:n>=5?1:0;
 const money=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-CA',{minimumFractionDigits:n%1?2:0});
@@ -833,13 +855,15 @@ const NOTE={"RX-01":"Every one passes the same four checks before it ships.","RX
 let fam=location.hash?location.hash.slice(1).toUpperCase():'all';if(!FAM.some(f=>f[0]===fam))fam='all';
 const sh=document.getElementById('shelves'),fseg=document.getElementById('fseg'),N=[1,5,10],L=['1 vial','5 or more','10 or more'];
 fseg.innerHTML='<button type="button" data-f="all">All</button>'+FAM.map(f=>'<button type="button" data-f="'+f[0]+'" style="--c:var(--'+f[2]+')"><i></i>'+f[1]+'</button>').join('');
-sh.innerHTML=FAM.map(f=>{const it=P.filter(p=>p[3]===f[0]),ph=it.filter(p=>p[4]),tx=it.filter(p=>!p[4]),so=SOON.filter(s=>s[1]===f[0]);
+sh.innerHTML=FAM.map(f=>{const it=P.filter(p=>p[3]===f[0]),ph=it.filter(p=>p[4]),tx=it.filter(p=>!p[4]),so=SOLD.filter(s=>s[3]===f[0]);
  return '<section class="famb" id="'+f[0].toLowerCase()+'" data-f="'+f[0]+'" style="--c:var(--'+f[2]+')"><header><span class="chip">'+f[0]+'</span><h2>'+f[1].replace('&','&amp;')+'<span>'+it.length+' compounds.</span></h2><p>'+NOTE[f[0]]+'</p></header><div class="shelf3">'+
  ph.map(p=>'<div class="it3" data-s="'+p[0]+'"><a class="ph" href="p-'+p[0]+'.html"><div class="st"><img src="v/'+p[4]+'.webp" alt="RYXA Labs '+p[1]+' '+p[2]+' vial" loading="lazy" width="800" height="1000"></div><h3>'+p[1]+'<small>'+p[2]+'</small></h3></a>'+
   '<div class="pk3" role="group" aria-label="How many vials of '+p[1]+'">'+N.map((n,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'"><b>$'+p[5][i]+'</b><span>'+L[i]+'</span>'+(i?'<em>Save $'+((p[5][0]-p[5][i])*n)+'</em>':'')+'</button>').join('')+'</div>'+
   '<button class="btn btn-ink addb" type="button"><span>Add 1 to cart</span><span class="mono">$'+p[5][0]+'</span></button></div>').join('')+
  (tx.length?'<p class="next"><b>Also on the price list</b>'+tx.map(p=>p[1]+' '+p[2]).join(' and ')+'. <a href="price-list.html#'+f[0].toLowerCase()+'">See their prices</a></p>':'')+
- (so.length?'<p class="next"><b>'+so.map(s=>s[0]).join(' and ')+(so.length>1?' are next.':' is next.')+'</b><a href="members.html">Join the list to hear first</a></p>':'')+'</div></section>'}).join('');
+ (so.length?'<div class="sold"><h3>Sold out for now<span>'+so.length+'</span></h3><p>Leave your email on any of these. We write once, the day it is back.</p><ul>'+so.map(s=>'<li><details><summary><span class="cn"><b>'+s[1]+'</b> <small>'+s[2]+'</small></span><em>Sold out</em><span class="nm">Notify me</span></summary><form data-notify="'+s[0]+'"><input type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email, for '+s[1]+' '+s[2]+'"><button type="submit">Notify me</button></form></details></li>').join('')+'</ul></div>':'')+'</div></section>'}).join('');
+sh.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.open){sh.querySelectorAll('.sold details[open]').forEach(x=>{if(x!==d)x.open=false});const i=d.querySelector('input');i&&i.focus({preventScroll:true})}},true);
+sh.addEventListener('submit',e=>{const f=e.target.closest('form[data-notify]');if(!f)return;e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}const s=SOLD.find(x=>x[0]===f.dataset.notify);let o=f.nextElementSibling;if(!o||!o.hasAttribute('data-ok')){o=document.createElement('p');o.className='note';o.setAttribute('data-ok','');o.setAttribute('role','status');f.after(o)}o.textContent='Done. We will email you once when '+s[1]+' '+s[2]+' is in.'});
 function draw(){document.querySelectorAll('.famb').forEach(s=>s.hidden=fam!=='all'&&s.dataset.f!==fam);[...fseg.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fam))}
 fseg.onclick=e=>{const b=e.target.closest('button');if(!b)return;fam=b.dataset.f;draw();if(fam!=='all')document.getElementById(fam.toLowerCase()).scrollIntoView()};
 sh.addEventListener('click',e=>{const it=e.target.closest('.it3');if(!it)return;const p=BY[it.dataset.s],a=it.querySelector('.addb'),t=e.target.closest('.pk3 button');
