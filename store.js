@@ -66,7 +66,13 @@
   }
 
   /* ---------- Checkout ---------- */
-  var FIELD = { name: 'k1', email: 'k2', address: 'k3', city: 'k4', province: 'k5', postal: 'k6', phone: 'k7' };
+  var FIELD = { name: 'k1', email: 'k2', address: 'k3', city: 'k4', province: 'k5', postal: 'k6', phone: 'k7', code: 'kcode', ref: 'krefx', use_credit: 'kcredit' };
+  /* Link a Lab: a member's link is ryxalabs.com/?ref=CODE. Kept on this device until the first order uses it. */
+  function refCode() { try { return localStorage.getItem('rx_ref') || ''; } catch (e) { return ''; } }
+  function keepRef() {
+    var r = (new URLSearchParams(location.search).get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (r.length >= 4 && r.length <= 20) { try { localStorage.setItem('rx_ref', r); } catch (e) {} }
+  }
   function cart() { try { return JSON.parse(localStorage.getItem('rx_cart')) || {}; } catch (e) { return window.__c || {}; } }
   function requestId() {
     var k = 'rx_rid', id = null;
@@ -103,13 +109,16 @@
       consent: !!(tick && tick.checked),
       website: trap(form)
     };
+    if (val('kcode')) body.code = val('kcode');
+    if (refCode() && $('krefw') && !$('krefw').hidden) body.ref = refCode();
+    if ($('kcredit') && $('kcredit').checked && !$('kcw').hidden) body.use_credit = true;
     Object.keys(FIELD).forEach(function (k) { var e = $(FIELD[k]); if (e) e.removeAttribute('aria-invalid'); });
     ce.hidden = true;
     busy(form, true);
     call('/orders', { method: 'POST', body: body }).then(function (res) {
       if (res.ok && res.json.id) {
         forgetRequest();
-        try { localStorage.setItem('rx_cart', '{}'); } catch (e) {}
+        try { localStorage.setItem('rx_cart', '{}'); if (body.ref) localStorage.removeItem('rx_ref'); } catch (e) {}
         var url = res.json.pay && res.json.pay.url;
         location.href = url || '/order.html?id=' + encodeURIComponent(res.json.id) + '&key=' + encodeURIComponent(res.json.key);
         return;
@@ -129,6 +138,25 @@
         return;
       }
       err(msgOf(res, 'We could not place the order. Try again, or call or text ' + PHONE + '.'));
+    });
+  }
+
+  /* Checkout: show the Link a Lab saving and the member's Bond Credit. */
+  function checkoutBond() {
+    var w = $('krefw');
+    if (w && refCode()) {
+      w.hidden = false;
+      $('krefx').addEventListener('click', function () { try { localStorage.removeItem('rx_ref'); } catch (e) {} w.hidden = true; });
+    }
+    call('/members/me').then(function (res) {
+      var m = res.json || {}, b = m.bond;
+      if (!res.ok || !m.signed_in) return;
+      if (m.email && !val('k2')) $('k2').value = m.email;
+      if (m.name && !val('k1')) $('k1').value = m.name;
+      if (b && !b.excluded && b.balance > 0 && $('kcw')) {
+        $('kcb').textContent = '$' + b.balance.toFixed(2);
+        $('kcw').hidden = false;
+      }
     });
   }
 
@@ -159,6 +187,7 @@
       h += '<dl class="lines">' + (o.items || []).map(function (i) {
         return '<div><dt>' + esc(i.name) + ' × ' + esc(i.qty) + '</dt><dd>' + esc(money(i.total)) + '</dd></div>';
       }).join('') +
+        (o.savings || []).map(function (f) { return '<div><dt>' + esc(f.name) + '</dt><dd>−' + esc(money(String(f.total).replace('-', ''))) + '</dd></div>'; }).join('') +
         '<div><dt>Shipping</dt><dd>' + esc(Number(o.shipping) ? money(o.shipping) : 'Free') + '</dd></div>' +
         '<div class="tot"><dt>Total</dt><dd>' + esc(money(o.total)) + '</dd></div></dl>';
       h += '<p>Questions? Call or text ' + PHONE + '. A person answers.</p>';
@@ -254,10 +283,63 @@
         }
         var main = document.querySelector('main') || document.body;
         main.insertBefore(sec, main.firstChild);
+        if (res.json.bond) main.insertBefore(bondPanel(res.json.bond), sec);
         $('so').addEventListener('click', function () { call('/members/signout', { method: 'POST' }).then(function () { location.href = location.pathname; }); });
         if (q === 'ok') sec.scrollIntoView();
       });
     });
+  }
+
+  /* The member's RYXA Bond: credit, tier progress, their Link a Lab link, history. */
+  function bondPanel(b) {
+    var sec = document.createElement('section');
+    sec.className = 'sec';
+    sec.id = 'bond';
+    var d = function (iso) { return iso ? new Date(iso).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; };
+    var m = function (n) { return '$' + Number(n).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    if (b.excluded) {
+      sec.innerHTML = '<div class="head"><h2>RYXA Bond.<span>Not on this account.</span></h2></div><p>Your account has wholesale or Friends &amp; Family pricing, which takes the place of Bond Credit. Questions? Call or text ' + PHONE + '.</p>';
+      return sec;
+    }
+    var pref = b.tier === 'Preferred', pct = Math.min(100, Math.round(b.spend_12m / b.preferred_at * 100));
+    var soon = b.expiring && b.expiring[0];
+    var h = '<div class="head"><h2>Your RYXA Bond.<span>' + esc(b.tier) + ', ' + b.rate + '% back on every order.</span></h2></div>';
+    h += '<div class="bst"><div><small>Bond Credit</small><b>' + m(b.balance) + '</b><span>' + (soon ? esc(m(soon.amount)) + ' expires ' + esc(d(soon.expires)) : 'Earned when an order ships') + '</span></div>' +
+      '<div><small>' + (pref ? 'Preferred' : 'Toward Preferred') + '</small><b>' + m(b.spend_12m) + '</b><span>' + (pref ? 'Free shipping on every order and 10% back' : 'of ' + m(b.preferred_at) + ' in 12 months') + '</span>' + (pref ? '' : '<i class="bar"><i style="width:' + pct + '%"></i></i>') + '</div>' +
+      '<div><small>Shipping</small><b>' + (b.free_shipping ? 'Free' : 'Over $200') + '</b><span>' + (b.free_shipping ? (pref ? 'On every order' : 'On your first order') : 'Free over $200 on standard') + '</span></div></div>';
+    if (b.code_ready) h += '<p class="bnote"><b class="mono">RYXA15</b> is ready: 15% off the products on your next order. Type it at checkout. It cannot be used with Bond Credit on the same order.</p>';
+    if (b.ref_link) {
+      h += '<div class="blink"><div><h3>Link a Lab</h3><p>Send this link yourself to a researcher you know. They save $25 on a first order of $150 or more, and you get $25 in credit 14 days after it ships. Please do not post it on coupon sites or public social media.</p></div>' +
+        '<div class="bcopy"><input class="in mono" id="bref" readonly value="' + esc(b.ref_link) + '" aria-label="Your Link a Lab link"><button class="btn btn-ink" type="button" id="brefc">Copy link</button></div>' +
+        (b.referrals.length ? '<p class="bsmall">' + b.referrals.map(function (r) { return esc(d(r.date)) + ': ' + esc(r.status); }).join(' · ') + '</p>' : '') + '</div>';
+    }
+    if (b.history.length) {
+      h += '<div class="tbl"><table><thead><tr><th>Date</th><th>What</th><th>Order</th><th>Amount</th></tr></thead><tbody>' + b.history.map(function (x) {
+        return '<tr><td>' + esc(d(x.date)) + '</td><td>' + esc(x.what) + '</td><td class="mono">' + esc(x.order) + '</td><td class="mono">' + (x.amount < 0 ? '−' : '+') + esc(m(Math.abs(x.amount))) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    }
+    h += '<p class="bsmall"><a href="bond.html">How RYXA Bond works</a> · <a href="bond.html#terms">Program terms</a></p>';
+    sec.innerHTML = h;
+    if (!$('rx-bond-css')) {
+      var st = document.createElement('style');
+      st.id = 'rx-bond-css';
+      st.textContent = '#bond .head h2 span{color:#8E9096}#bond .bst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(18,19,22,.18);margin:8px 0 24px}' +
+        '#bond .bst>div{padding:18px 18px 18px 0;border-bottom:1px solid rgba(18,19,22,.18);display:grid;gap:6px}#bond .bst>div+div{padding-left:18px;border-left:1px solid rgba(18,19,22,.1)}' +
+        '#bond small{font:600 12px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B6E75}#bond .bst b{font:600 34px/1.05 Inter,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}' +
+        '#bond .bst span{color:#4A4D54;font-size:15px}#bond .bar{display:block;height:4px;background:rgba(18,19,22,.12);margin-top:6px}#bond .bar i{display:block;height:4px;background:#233766}' +
+        '#bond .bnote{border-left:3px solid #233766;padding:4px 0 4px 14px;margin:0 0 24px}#bond .blink{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:0 0 28px}' +
+        '#bond .blink h3{margin:0 0 6px}#bond .blink p{margin:0}#bond .bcopy{display:flex;gap:8px}#bond .bcopy .in{flex:1;min-width:0}#bond .bsmall{font-size:14px;color:#4A4D54;margin:10px 0 0}' +
+        '#bond .tbl{overflow-x:auto;margin:8px 0 18px}#bond table{width:100%;border-collapse:collapse;font-size:15px}#bond th{font:600 12px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B6E75;text-align:left;padding:0 18px 12px 0;border-bottom:1px solid rgba(18,19,22,.18)}' +
+        '#bond td{padding:12px 18px 12px 0;border-bottom:1px solid rgba(18,19,22,.1);white-space:nowrap}#bond td.mono{font-family:"IBM Plex Mono",monospace;font-size:14px}#bond a{color:#121316;text-decoration:underline;text-decoration-color:#233766;text-underline-offset:4px}' +
+        '@media(max-width:760px){#bond .bst{grid-template-columns:1fr}#bond .bst>div+div{padding-left:0;border-left:0}#bond .blink{grid-template-columns:1fr}}';
+      document.head.appendChild(st);
+    }
+    var c = sec.querySelector('#brefc');
+    if (c) c.addEventListener('click', function () {
+      var i = sec.querySelector('#bref');
+      (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(function () { c.textContent = 'Copied'; }, function () { i.select(); });
+    });
+    return sec;
   }
 
   /* ---------- Contact and institutions ---------- */
@@ -307,6 +389,8 @@
   }, true);
 
   function start() {
+    keepRef();
+    if ($('kcode')) checkoutBond();
     Array.prototype.forEach.call(document.forms, function (f) { if (route(f) && f.id !== 'find') honeypot(f); });
     var box = $('ord');
     if (box) orderPage(box);

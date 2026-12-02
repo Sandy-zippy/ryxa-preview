@@ -37,7 +37,7 @@ BOND_MAIN = '''<main id="main">
 <h3>Earning Bond Credit</h3>
 <p>Members earn 5% and Preferred clients earn 10% of the product subtotal of each order, added once the order ships. Shipping, tax and any part of an order paid with credit do not earn. A Member becomes Preferred after $1,000 of product spend in the last 12 months, and returns to Member if their spend in a rolling 12 months falls below $1,000. Credit already earned is kept.</p>
 <h3>Using Bond Credit</h3>
-<p>$1 of credit is $1 off a future product subtotal. Credit has no cash value and cannot be transferred, sold or redeemed for cash. It expires 12 months after it is earned. It can be used with the 5 and 10-vial prices. It cannot be combined with an introductory Link a Lab saving on the same order, Friends &amp; Family pricing or wholesale pricing. If an order is refunded, the credit it earned is removed.</p>
+<p>$1 of credit is $1 off a future product subtotal. Credit has no cash value and cannot be transferred, sold or redeemed for cash. It expires 12 months after it is earned. It can be used with the 5 and 10-vial prices. It cannot be combined with a coupon code such as RYXA15, Friends &amp; Family pricing or wholesale pricing on the same order. If an order is refunded, the credit it earned is removed.</p>
 <h3>Link a Lab</h3>
 <p>A new researcher who uses a Member's link gets $25 off a first order of $150 or more, before tax and shipping. They must create a Member account, confirm they are 19 or older and declare research use, and use a different name, email, shipping address and payment from the referrer. The referrer receives $25 in Bond Credit once that order has shipped and 14 days have passed without a refund or a damage, loss or out-of-spec claim. Rewards are paid for up to 10 referrals per account per year; contact sales@ryxalabs.com if your lab refers more.</p>
 <p>Links are shared person to person. Codes posted on coupon sites, in public social posts or in paid ads are switched off. RYXA Labs does not email people whose addresses a member gives us. This is not an affiliate or influencer program. Self-referral and duplicate accounts cancel the reward and the credit.</p>
@@ -150,6 +150,47 @@ wr(f, t, o)
 f = 'shipping.html'; t = rd(f); o = t
 t = t.replace('<h3>Standard</h3><p>Free on orders over $200.</p>',
               '<h3>Standard</h3><p>Free on orders over $200, and on a Member\'s first order. <a class="ul" href="bond.html">RYXA Bond</a></p>', 1)
+wr(f, t, o)
+
+# ---------- 9. RYXA15 kept (Rochelle's postcard code): soften "no codes", add it to the program ----------
+ROW_SHIP = '<tr><th>Shipping</th><td>Free insulated shipping on your first order, then on orders over $200</td><td>Free insulated shipping on every order</td><td>Quoted</td></tr>'
+ROW_CODE = '<tr><th>Postcard code</th><td>RYXA15 in your first parcel: 15% off your second order</td><td>Same, if not used yet</td><td>No</td></tr>'
+COMBO_OLD = 'It cannot be combined with a coupon code such as RYXA15, Friends &amp; Family pricing or wholesale pricing on the same order.'
+COMBO_NEW = 'It cannot be combined with a coupon code such as RYXA15, Friends &amp; Family pricing or wholesale pricing on the same order.'
+CODE_TERMS = '<h3>RYXA15 postcard code</h3>\n<p>A Member\'s first parcel includes a postcard with the code RYXA15: 15% off the product subtotal of their second order. One use per account, for Members only. It cannot be combined with Bond Credit on the same order.</p>\n<h3>Link a Lab</h3>'
+f = 'bond.html'; t = rd(f); o = t
+if ROW_CODE not in t:
+    must(t, ROW_SHIP, f); t = t.replace(ROW_SHIP, ROW_SHIP + '\n' + ROW_CODE, 1)
+t = t.replace(COMBO_OLD, COMBO_NEW)
+if 'RYXA15 postcard code' not in t:
+    must(t, '<h3>Link a Lab</h3>', f); t = t.replace('<h3>Link a Lab</h3>', CODE_TERMS, 1)
+wr(f, t, o)
+
+SOFT = [
+    ('There are no codes and no timers. The price on this page is the price everyone pays.',
+     'There are no timers and no hidden discounts. The price on this page is the price everyone pays. Members earn Bond Credit back, and the first parcel carries one postcard code for the second order.'),
+    ('No codes, no timers and no member-only prices.', 'No timers and no member-only prices.'),
+    ('No codes, no timers, and shipping is free over $200.', 'No timers, and shipping is free over $200.'),
+    ('There are no codes and no timers. ', 'There are no timers and no hidden discounts. '),
+    ('No codes, no timers.', 'No timers. Members earn credit back.'),
+    ('There are no codes and no timers.</li>', 'There are no timers and no hidden discounts.</li>'),
+]
+for f in sorted(glob.glob('*.html')):
+    t = rd(f); o = t
+    for a, b in SOFT:
+        t = t.replace(a, b)
+    wr(f, t, o)
+
+# ---------- 10. checkout: Bond Credit, postcard code, Link a Lab ----------
+f = 'checkout.html'; t = rd(f); o = t
+if 'id="kcode"' not in t:
+    a = ' <label class="ck full" style="margin-top:12px"><input type="checkbox" required>'
+    must(t, a, f)
+    box = (' <h2 class="full" style="font-size:22px;margin-top:24px">RYXA Bond</h2>\n'
+           ' <label class="ck full" id="kcw" hidden><input type="checkbox" id="kcredit"><span>Use my Bond Credit. <b class="mono" id="kcb">$0</b> available, taken off the products.</span></label>\n'
+           ' <p class="note full" id="krefw" hidden style="margin:0">Link a Lab saves you $25 on a first order of $150 or more. <button type="button" id="krefx" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Remove</button></p>\n'
+           ' <div><label for="kcode">Postcard code <small>optional</small></label><input class="in mono" id="kcode" autocomplete="off" autocapitalize="characters" placeholder="RYXA15" maxlength="20"></div>\n')
+    t = t.replace(a, box + a, 1)
 wr(f, t, o)
 
 print('changed:', len(changed)); [print(' ', c) for c in changed[:12]]
