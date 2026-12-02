@@ -779,15 +779,18 @@ dl dd,dl dd.mono,.seq{min-width:0;overflow-wrap:anywhere}dl>div{min-width:0}
 <div class="fjoin"><div><b>New lots and restocks, by email.</b><span>Members hear first. Free to join, unsubscribe any time.</span></div><form data-demo="Thanks. We will email you when your account is approved."><input class="in" type="email" required placeholder="you@lab.ca" aria-label="Email address" autocomplete="email"><button class="btn btn-bone" type="submit">Join free</button></form><p data-ok hidden></p></div>
 <p class="cities"><b>Shipped from Vancouver to</b> <a href="vancouver.html">Vancouver</a><a href="victoria.html">Victoria</a><a href="kelowna.html">Kelowna</a><a href="kamloops.html">Kamloops</a><a href="calgary.html">Calgary</a><a href="edmonton.html">Edmonton</a><a href="toronto.html">Toronto</a><a href="cities.html">All 16 cities</a></p><p class="legal">For laboratory research use only. Not for human or veterinary use. Not a drug, food or cosmetic, and not authorized by Health Canada. 19+, Canada only. Prices in Canadian dollars.</p>
 <p class="fend"><span>&copy; 2026 RYXA Labs. Vancouver, British Columbia.</span><span>Pay by Interac e-Transfer or Bitcoin. No card on file.</span></p></footer>
-<script>// Shared catalogue and cart for every RYXA page.
+<!--rx-live--><script src="catalog.js"></script><script>window.RYXA_P=window.RYXA_P||function(x){return x};window.RYXA_SOLD=window.RYXA_SOLD||function(x){return x};</script><script>// Shared catalogue and cart for every RYXA page.
 const FAM=[["RX-01","Repair & recovery","amber"],["RX-02","Metabolic & longevity","teal"],["RX-03","Cognitive","violet"],["RX-04","Aesthetic & wellness","coral"]];
 // slug, name, strength, family, image (null = photo not in yet), prices at 1 / 5 / 10
-const P=[
+const P=RYXA_P([
 ["bpc-157","BPC-157","10 mg","RX-01","bpc-157",[85,80,75]],["tb-500","TB-500","10 mg","RX-01","tb-500",[90,85,80]],["bpc-157-tb-500","BPC-157 + TB-500","10 + 10 mg","RX-01","bpc-tb-10",[90,85,80]],["kpv","KPV","10 mg","RX-01","kpv",[70,65,60]],["glow","GLOW","70 mg","RX-01","glow",[150,140,130]],["klow","KLOW","80 mg","RX-01","klow",[175,165,150]],
 ["retatrutide","Retatrutide","10 mg","RX-02","retatrutide",[120,110,100]],["tesamorelin","Tesamorelin","10 mg","RX-02","tesamorelin",[120,110,100]],["cjc-1295-dac","CJC-1295 with DAC","5 mg","RX-02","cjcdac-5mg",[120,110,100]],["cjc-1295-no-dac","CJC-1295 no DAC","10 mg","RX-02","cjc-1295-no-dac",[60,55,50]],["mots-c","MOTS-c","10 mg","RX-02","mots-c",[70,65,60]],["nad","NAD+","500 mg","RX-02","nad",[90,80,70]],["epitalon","Epitalon","10 mg","RX-02","epitalon",[65,60,55]],
 ["semax","Semax","10 mg","RX-03","semax",[60,50,40]],["selank","Selank","10 mg","RX-03","selank",[70,60,50]],["dsip","DSIP","10 mg","RX-03","dsip",[75,70,65]],
-["ghk-cu","GHK-Cu","50 mg","RX-04","ghk-cu",[70,65,60]],["mt-2","MT-2","10 mg","RX-04",null,[65,60,55]],["pt-141","PT-141","10 mg","RX-04",null,[65,60,55]]];
+["ghk-cu","GHK-Cu","50 mg","RX-04","ghk-cu",[70,65,60]],["mt-2","MT-2","10 mg","RX-04",null,[65,60,55]],["pt-141","PT-141","10 mg","RX-04",null,[65,60,55]]]);
 const SOON=[["VIP","RX-01"],["Kisspeptin","RX-04"],["AHK-Cu","RX-04"]];
+const RYXA_PAGES=["bpc-157","bpc-157-tb-500","cjc-1295-dac","cjc-1295-no-dac","dsip","epitalon","ghk-cu","glow","klow","kpv","mots-c","nad","retatrutide","selank","semax","tb-500","tesamorelin"];
+const RX_IMG=v=>/\//.test(v)?v:'v/'+v+'.webp';
+const RX_HREF=p=>RYXA_PAGES.includes(p[0])?'p-'+p[0]+'.html':'price-list.html#'+p[3].toLowerCase();
 const BY=Object.fromEntries(P.map(p=>[p[0],p]));
 const tierOf=n=>n>=10?2:n>=5?1:0;
 const money=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-CA',{minimumFractionDigits:n%1?2:0});
@@ -830,7 +833,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 const box=document.getElementById('items'),xs=document.getElementById('xs');
 function draw(){const c=Cart.get(),k=Object.keys(c).filter(s=>BY[s]);
  box.innerHTML=k.length?k.map(s=>{const p=BY[s],n=c[s],t=tierOf(n),to=t<2?[5,10][t]:0,nx=to-n;
-  return '<div class="ci">'+(p[4]?'<img src="v/'+p[4]+'.webp" alt="">':'<span></span>')+'<h3>'+p[1]+' <span class="mono" style="font-weight:400;font-size:14px">'+p[2]+'</span><small>$'+p[5][t]+' each</small></h3><div class="qty"><button type="button" data-s="'+s+'" data-d="-1" aria-label="One fewer '+p[1]+'">−</button><output>'+n+'</output><button type="button" data-s="'+s+'" data-d="1" aria-label="One more '+p[1]+'">+</button></div><div class="lt">'+money(p[5][t]*n)+'</div>'+
+  return '<div class="ci">'+(p[4]?'<img src="'+RX_IMG(p[4])+'" alt="">':'<span></span>')+'<h3>'+p[1]+' <span class="mono" style="font-weight:400;font-size:14px">'+p[2]+'</span><small>$'+p[5][t]+' each</small></h3><div class="qty"><button type="button" data-s="'+s+'" data-d="-1" aria-label="One fewer '+p[1]+'">−</button><output>'+n+'</output><button type="button" data-s="'+s+'" data-d="1" aria-label="One more '+p[1]+'">+</button></div><div class="lt">'+money(p[5][t]*n)+'</div>'+
   (to?'<button class="up" type="button" data-s="'+s+'" data-to="'+to+'">Add '+nx+' more and every vial drops to $'+p[5][t+1]+'. Save $'+((p[5][t]-p[5][t+1])*to)+'</button>':'<span class="best">Lowest price on the list.</span>')+'</div>'}).join(''):'<div class="empty"><p>Your cart is empty.</p><p><a class="btn btn-ink" href="shop.html">Shop all compounds</a></p></div>';
  const tot=Cart.total();document.getElementById('sv').textContent=Cart.count();document.getElementById('st').textContent=money(tot);document.getElementById('sb').textContent=money(Math.round(tot*5)/100);
  document.getElementById('ss').textContent=tot>=200?'Free':'At checkout';document.getElementById('mi').style.setProperty('--w',Math.min(100,tot/2)+'%');
@@ -840,7 +843,7 @@ function draw(){const c=Cart.get(),k=Object.keys(c).filter(s=>BY[s]);
  let pool=P.filter(p=>p[4]&&!c[p[0]]);pool=pool.filter(p=>p[3]===fam).concat(pool.filter(p=>p[3]!==fam));
  if(k.length&&gap>0){const fit=pool.filter(p=>p[5][0]>=gap);if(fit.length)pool=fit.concat(pool.filter(p=>p[5][0]<gap))}
  const pick=pool.slice(0,3),free=k.length&&gap>0&&pick.some(p=>p[5][0]>=gap);
- xs.innerHTML=pick.length?'<h2>'+(k.length?(free?'One more vial and this order ships free.':'More from '+fn+'.'):'Three good places to start.')+'<span>Add one without leaving the cart.</span></h2><div class="list">'+pick.map(p=>'<div class="it2x"><a class="it2" href="p-'+p[0]+'.html"><img src="v/'+p[4]+'.webp" alt="" loading="lazy"><h3>'+p[1]+'<small>'+p[2]+'</small></h3><span class="pr">$'+p[5][0]+'<small>$'+p[5][1]+' at 5, $'+p[5][2]+' at 10</small></span></a><button class="btn btn-ink" type="button" data-qa="'+p[0]+'">Add $'+p[5][0]+'</button></div>').join('')+'</div>':''}
+ xs.innerHTML=pick.length?'<h2>'+(k.length?(free?'One more vial and this order ships free.':'More from '+fn+'.'):'Three good places to start.')+'<span>Add one without leaving the cart.</span></h2><div class="list">'+pick.map(p=>'<div class="it2x"><a class="it2" href="'+RX_HREF(p)+'"><img src="'+RX_IMG(p[4])+'" alt="" loading="lazy"><h3>'+p[1]+'<small>'+p[2]+'</small></h3><span class="pr">$'+p[5][0]+'<small>$'+p[5][1]+' at 5, $'+p[5][2]+' at 10</small></span></a><button class="btn btn-ink" type="button" data-qa="'+p[0]+'">Add $'+p[5][0]+'</button></div>').join('')+'</div>':''}
 box.onclick=e=>{const u=e.target.closest('.up');if(u){Cart.put(u.dataset.s,+u.dataset.to);draw();return}const b=e.target.closest('button[data-s]');if(!b)return;Cart.put(b.dataset.s,(Cart.get()[b.dataset.s]||0)+ +b.dataset.d);draw()};
 document.addEventListener('rx:cart',draw);draw();</script>
 <script src="store.js" defer></script>
