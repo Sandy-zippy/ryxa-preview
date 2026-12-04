@@ -847,4 +847,5 @@ function draw(){const c=Cart.get(),k=Object.keys(c).filter(s=>BY[s]);
 box.onclick=e=>{const u=e.target.closest('.up');if(u){Cart.put(u.dataset.s,+u.dataset.to);draw();return}const b=e.target.closest('button[data-s]');if(!b)return;Cart.put(b.dataset.s,(Cart.get()[b.dataset.s]||0)+ +b.dataset.d);draw()};
 document.addEventListener('rx:cart',draw);draw();</script>
 <script src="store.js" defer></script>
+<script src="wa.js" defer></script>
 </body></html>

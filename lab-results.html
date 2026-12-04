@@ -840,4 +840,5 @@ const f=document.getElementById('find'),i=document.getElementById('lot'),m=docum
 f.onsubmit=e=>{e.preventDefault();const v=i.value.trim().toUpperCase();if(v==='R2611-01'){r.classList.remove('off');m.textContent='Found. BPC-157, 10 mg.'}else{r.classList.add('off');m.textContent=v?"We can't find lot "+v+". Check the label, or call or text 672-230-3023.":'Type the lot number from your label.'}};
 const q=new URLSearchParams(location.search).get('lot');if(q){i.value=q;f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit'))}</script>
 <script src="store.js" defer></script>
+<script src="wa.js" defer></script>
 </body></html>

@@ -851,4 +851,5 @@ if(!k.length){co.querySelector('button[type=submit]').disabled=true;ce.hidden=fa
 co.addEventListener('submit',e=>{e.preventDefault();if(!k.length)return;const bad=co.querySelector(':invalid');if(bad){ce.hidden=false;ce.textContent=bad.type==='checkbox'?'Tick the box to confirm you are 19 or older, in Canada, and buying for research.':'Check '+((bad.labels&&bad.labels[0]?bad.labels[0].firstChild.textContent:'this field').trim().toLowerCase())+'.'+(bad.title?' '+bad.title+'.':'');bad.focus();return}
  const em=document.getElementById('k2').value;Cart.set({});const g=co.parentNode;g.innerHTML='<div class="done" tabindex="-1"><h2>Order placed.</h2><p>Payment instructions are on their way to <b></b>. We pack your order once the payment is confirmed.</p><p>You can cancel free before it ships. Call or text 672-230-3023.</p><p><a class="btn btn-ink" href="shop.html">Back to the shop</a></p></div>';g.querySelector('b').textContent=em;g.querySelector('.done').focus();scrollTo({top:0})});</script>
 <script src="store.js" defer></script>
+<script src="wa.js" defer></script>
 </body></html>

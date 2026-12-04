@@ -837,4 +837,5 @@ pt.addEventListener('click',e=>{const r=e.target.closest('tr[data-s]');if(!r)ret
  const d=e.target.closest('[data-d]');if(d){n=Math.max(1,Math.min(99,n+ +d.dataset.d));o.textContent=n;const t=tierOf(n);r.querySelectorAll('.pc').forEach((c,i)=>c.classList.toggle('on',i===t));a.lastChild.textContent='$'+p[5][t]*n;return}
  if(e.target.closest('.addb')){Cart.add(p[0],n);a.classList.add('ok');a.firstChild.textContent='Added';setTimeout(()=>{a.classList.remove('ok');a.firstChild.textContent='Add'},1100)}});</script>
 <script src="store.js" defer></script>
+<script src="wa.js" defer></script>
 </body></html>
