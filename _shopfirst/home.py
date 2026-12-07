@@ -33,7 +33,7 @@ CSS = """<style>
 .sf-more{margin-top:28px;text-align:center}.sf-more .btn{min-width:240px}
 .foot .ftrust{display:none}
 .sf-fam{background:#fff;color:var(--ink);padding:48px var(--pad)}
-.sf-trust{background:var(--graphite);color:var(--bone);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--pad);border-top:1px solid #2a2c31}.sf-trust span{padding:20px 20px 20px 0;font-size:14px;color:var(--silver)}.sf-trust span+span{padding-left:20px;border-left:1px solid #2a2c31}.sf-trust b{display:block;color:var(--bone);font-weight:600;margin-bottom:2px}
+.sf-trust{background:var(--graphite);color:var(--bone);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--pad);border-top:1px solid #2a2c31}.sf-trust span{padding:20px 20px 20px 0;font-size:14px;color:var(--silver)}.sf-trust span+span{padding-left:20px;border-left:1px solid #2a2c31}.sf-trust b a{color:inherit;text-underline-offset:3px}.sf-trust b{display:block;color:var(--bone);font-weight:600;margin-bottom:2px}
 @media (max-width:860px){.sf-trust{grid-template-columns:1fr 1fr}.sf-trust span{padding:14px 12px 14px 0!important;border-left:0!important;font-size:13px}}
 .sf-fam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .sf-fam li a{display:block;position:relative;background:var(--ink);color:var(--bone);border-radius:6px;padding:22px 20px;height:200px;overflow:hidden;text-decoration:none;transition:background .15s}
@@ -69,7 +69,7 @@ body = f"""{CSS}
 <p class="l">19 compounds, shipped from Vancouver. Every lot is tested before it ships.</p>
 <p class="acts"><a class="btn btn-bone" href="shop.html">Shop all 19</a><a class="btn btn-line" href="price-list.html">Price list</a></p>
 </div><div class="vis trio" aria-hidden="true"><img src="v/tb-500.webp" alt="" width="800" height="1000"><img src="v/bpc-157.webp" alt="" width="800" height="1000"><img src="v/kpv.webp" alt="" width="800" height="1000"></div></div></section>
-<section class="sf-trust"><span><b>Tested lot by lot</b>Purity by HPLC, identity by mass spec</span><span><b>Reports for members</b>Both certificates, free to join</span><span><b>Ships from Vancouver</b>Monday to Thursday, tracked</span><span><b>No border to cross</b>No customs, duty or brokerage</span></section>
+<section class="sf-trust"><span><b><a href="lab-results.html">Tested lot by lot</a></b>Purity by HPLC, identity by mass spec</span><span><b>Reports for members</b>Both certificates, free to join</span><span><b>Ships from Vancouver</b>Monday to Thursday, tracked</span><span><b>No border to cross</b>No customs, duty or brokerage</span></section>
 <section class="sf-fam"><div class="sf-top"><h2>Shop by family</h2></div><ul>{tiles}</ul></section>
 <section class="sf-shop" id="shop"><div class="sf-top"><h2>Featured</h2></div>
 <ul class="sf-g" id="sfg"></ul>

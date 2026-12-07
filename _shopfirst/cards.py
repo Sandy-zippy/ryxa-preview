@@ -310,3 +310,29 @@ for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
     s = open(f, encoding='utf-8').read()
     if 'id="rx-r14"' not in s:
         open(f, 'w', encoding='utf-8').write(s.replace('</head>', R14 + '\n</head>', 1))
+
+
+# ---- Round 15 (judge v14 = 8/10): sticky product photo, cut-off time at the button, compact shop top ----
+R15 = """<style id="rx-r15">.sf-c .pr em{color:#3a3c42!important;font-size:14px!important}.sf-c b{font-family:Archivo,sans-serif!important;font-weight:700!important;font-stretch:108%}</style>"""
+R15_PDP = """<style id="rx-r15p">@media (min-width:861px){.phero .stage{position:sticky;top:110px}}</style>"""
+R15_SHOP = """<style id="rx-r15s">@media (min-width:861px){.shoph .w{padding-top:28px!important;min-height:0!important}.shoph .t{padding-bottom:24px!important}.shoph .trio{display:none!important}.shoph h1{font-size:clamp(30px,3vw,44px)!important}}</style>"""
+SHIPL15 = '<p class="payl"><b>Order by 2 PM Pacific, Monday to Thursday,</b> and it is packed the same day. Free shipping over $200.</p>'
+
+
+def r15(f, s):
+    if 'id="rx-r15"' in s:
+        return s
+    s = s.replace('</head>', R15 + '\n</head>', 1)
+    if f == 'shop.html':
+        s = s.replace('</head>', R15_SHOP + '\n</head>', 1)
+    if f.startswith('p-'):
+        s = s.replace('</head>', R15_PDP + '\n</head>', 1)
+        s = s.replace(SHIPL, SHIPL15, 1).replace('No card needed.', 'No card on file.', 1)
+    return s
+
+
+for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
+    s = open(f, encoding='utf-8').read()
+    o = r15(f, s)
+    if o != s:
+        open(f, 'w', encoding='utf-8').write(o)
