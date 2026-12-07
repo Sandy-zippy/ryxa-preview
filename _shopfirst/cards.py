@@ -242,3 +242,34 @@ for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')) + sorted(gl
     o = r10(f, s)
     if o != s:
         open(f, 'w', encoding='utf-8').write(o)
+
+
+# ---- Round 12 (Sandy 7 Dec: keep Rochelle's renders): light product stage, shorter buy box ----
+R12_PDP = """<style id="rx-r12p">
+@media (min-width:861px){.phero .stage{background:#ECEBE6;border-radius:8px;margin:32px 40px 32px 0;min-height:620px}.phero .vial{height:min(72vh,640px)!important;filter:drop-shadow(0 24px 30px rgba(0,0,0,.18))!important}.phero .floor{display:none}}
+@media (max-width:860px){.phero .stage{background:#ECEBE6;margin:0 calc(var(--pad)*-1);border-radius:0}.phero .vial{filter:drop-shadow(0 16px 20px rgba(0,0,0,.18))!important}}
+.phero .lat{display:none}
+.buy .facts{display:none}
+</style>"""
+R12_JS = """<script>(function(){if(typeof P==='undefined')return;document.querySelectorAll('.sf-g.also [data-qa]').forEach(function(b){var p=P.find(function(x){return x[0]===b.dataset.qa}),e=b.parentNode.querySelector('.pr em');if(p&&e)e.textContent=money(p[5][1])+' at 5+ \\u00b7 '+money(p[5][2])+' at 10+'})})();</script>"""
+R12_ALL = """<style id="rx-r12">@media (max-width:860px){.sf-c .im img{transform:scale(1.24);transform-origin:50% 60%}}</style>"""
+R12_SHOP = """<style id="rx-r12s">.sf-x{display:none!important}</style>"""
+
+
+def r12(f, s):
+    if 'id="rx-r12"' in s:
+        return s
+    s = s.replace('</head>', R12_ALL + '\n</head>', 1)
+    if f == 'shop.html':
+        s = s.replace('</head>', R12_SHOP + '\n</head>', 1)
+    if f.startswith('p-'):
+        s = s.replace('</head>', R12_PDP + '\n</head>', 1)
+        s = s.replace('</body>', R12_JS + '\n</body>', 1)
+    return s
+
+
+for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
+    s = open(f, encoding='utf-8').read()
+    o = r12(f, s)
+    if o != s:
+        open(f, 'w', encoding='utf-8').write(o)
