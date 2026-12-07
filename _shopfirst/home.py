@@ -50,7 +50,7 @@ CSS = """<style>
 .sf-ladder div{font:500 15px Inter}.sf-ladder div strong{display:block;font:600 26px 'IBM Plex Mono',monospace}
 .sf-ladder div small{color:#6c6f76;font-size:13px}
 @media (max-width:1100px){.sf-fam ul{grid-template-columns:1fr 1fr}}
-@media (max-width:860px){.sf-hero .w{grid-template-columns:1fr;padding-top:32px;gap:24px;padding-bottom:36px}.sf-hero .vis{order:2;height:210px}.sf-hero .vis img{margin:0 -40px}.sf-hero p.l{margin:12px 0 20px;font-size:16px}
+@media (max-width:860px){.sf-hero .w{grid-template-columns:1fr;padding-top:32px;gap:24px;padding-bottom:36px}.sf-hero .vis{order:2;height:290px}.sf-hero .vis img{margin:0 -40px}.sf-hero p.l{margin:12px 0 20px;font-size:16px}
 .sf-shop,.sf-fam,.sf-proof{padding:40px var(--pad)}.sf-fam ul{gap:10px}.sf-fam li a{padding:16px;height:150px}.sf-fam li a span{max-width:none}.sf-fam li a{height:112px!important}.sf-fam li a span{max-width:none!important}.sf-fam li a img{display:none}.sf-fam li a i{left:auto;right:14px;bottom:10px}
 .sf-proof{grid-template-columns:1fr;gap:28px}.sf-ladder{grid-template-columns:1fr 1fr 1fr}.sf-ladder h3{grid-column:1/-1}}
 </style>"""
@@ -69,7 +69,7 @@ body = f"""{CSS}
 <p class="l">19 compounds, shipped from Vancouver. Every lot is tested before it ships.</p>
 <p class="acts"><a class="btn btn-bone" href="shop.html">Shop all 19</a><a class="btn btn-line" href="price-list.html">Price list</a></p>
 </div><div class="vis trio" aria-hidden="true"><img src="v/tb-500.webp" alt="" width="800" height="1000"><img src="v/bpc-157.webp" alt="" width="800" height="1000"><img src="v/kpv.webp" alt="" width="800" height="1000"></div></div></section>
-<section class="sf-trust"><span><b><a href="lab-results.html">Tested lot by lot</a></b>Purity by HPLC, identity by mass spec</span><span><b>Reports for members</b>Both certificates, free to join</span><span><b>Ships from Vancouver</b>Monday to Thursday, tracked</span><span><b>No border to cross</b>No customs, duty or brokerage</span></section>
+<section class="sf-trust"><span><b>Tested lot by lot</b>Purity by HPLC, identity by mass spec</span><span><b>Reports for members</b>Both certificates, free to join</span><span><b>Ships from Vancouver</b>Monday to Thursday, tracked</span><span><b>No border to cross</b>No customs, duty or brokerage</span></section>
 <section class="sf-fam"><div class="sf-top"><h2>Shop by family</h2></div><ul>{tiles}</ul></section>
 <section class="sf-shop" id="shop"><div class="sf-top"><h2>Featured</h2></div>
 <ul class="sf-g" id="sfg"></ul>

@@ -336,3 +336,27 @@ for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
     o = r15(f, s)
     if o != s:
         open(f, 'w', encoding='utf-8').write(o)
+
+
+# ---- Round 16 (judge v15 = 8/10): taller product frame, one-line buy notes, even card heights ----
+R16 = """<style id="rx-r16">.sf-c .pr em{white-space:nowrap}.sf-c .btn{margin-top:auto}.sf-c a{flex:1 0 auto}@media (max-width:860px){.sf-c .pr em{font-size:12px!important}}</style>"""
+R16_PDP = """<style id="rx-r16p">@media (min-width:861px){.phero .w{padding-top:24px!important}.phero .stage{aspect-ratio:4/5;min-height:0!important;padding:0!important;display:flex;align-items:center;justify-content:center}.phero .vial{height:auto!important;width:100%!important}}.buy .ruo,.buy .earn{font-size:12px!important;opacity:.85}</style>"""
+NOTE16 = '<p class="payl"><b>Interac e-Transfer or Bitcoin.</b> Order by 2 PM Pacific, Monday to Thursday, and it is packed the same day. Free shipping over $200.</p>'
+
+
+def r16(f, s):
+    if 'id="rx-r16"' in s:
+        return s
+    s = s.replace('</head>', R16 + '\n</head>', 1)
+    if f.startswith('p-'):
+        s = s.replace('</head>', R16_PDP + '\n</head>', 1)
+        s = re.sub(r'<p class="payl">.*?</p><p class="payl">.*?</p>', NOTE16, s, count=1)
+        s = re.sub(r'<h2>Also in ([^<]*)\.<span>More from this family\.</span></h2>', r'<h2>More in \1</h2>', s, count=1)
+    return s
+
+
+for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
+    s = open(f, encoding='utf-8').read()
+    o = r16(f, s)
+    if o != s:
+        open(f, 'w', encoding='utf-8').write(o)
