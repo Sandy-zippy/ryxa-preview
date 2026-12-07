@@ -296,3 +296,17 @@ for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
     o = r13(f, s)
     if o != s:
         open(f, 'w', encoding='utf-8').write(o)
+
+
+# ---- Round 14 (judge v13): feather the render's floor shadow so no seam shows; caps clear on phones ----
+R14 = """<style id="rx-r14">
+.sf-c .im img,.phero .vial,.sf-hero .vis img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+@media (max-width:860px){.sf-c .im img{transform:scale(1.1)!important;transform-origin:50% 55%!important}}
+@media (min-width:861px){.sf-c .im img{transform:scale(1.08)!important}}
+</style>"""
+
+
+for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
+    s = open(f, encoding='utf-8').read()
+    if 'id="rx-r14"' not in s:
+        open(f, 'w', encoding='utf-8').write(s.replace('</head>', R14 + '\n</head>', 1))
