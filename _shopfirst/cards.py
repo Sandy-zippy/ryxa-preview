@@ -1,0 +1,113 @@
+"""Round 5 (7 Dec 2026): one product card (rx-cards.css/js) on home, shop and product-page cross-sells.
+Run after fixes.py and home.py, from the repo root: python3 _shopfirst/cards.py
+Idempotent: every step checks for its own marker first."""
+import glob, re, html
+
+LINK = '<link rel="stylesheet" href="rx-cards.css"><script src="rx-cards.js"></script>'
+
+
+def head(s):
+    if 'rx-cards.css' in s:
+        return s
+    return s.replace('</head>', LINK + '\n</head>', 1)
+
+
+# ---- shop: family shelves use the shared card, 3 across, waitlist fills the last row ----
+SHOP_CSS = """<style id="rx-cards-shop">
+@media (min-width:1001px){.famb{grid-template-columns:minmax(200px,250px) 1fr!important}.famb header{display:block!important;position:sticky!important;top:150px}.famb header h2 span{display:block!important;margin:6px 0 0!important}.famb header p{display:block!important}}
+.famb>*{min-width:0}.shelf3{display:block!important}.famb .next{margin-top:24px}
+.sf-wl{grid-column:span var(--k,3);background:var(--graphite,#1E2024);color:#F5F3EE;border-radius:6px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;min-height:120px}
+.sf-wl .soldh h3{color:#F5F3EE;font-size:20px}.sf-wl .soldh h3 span{color:#A3A6AD!important;display:block;margin:6px 0 0!important;font-size:14px!important}
+.sf-wl .soldh em{border:1px solid #A3A6AD;border-radius:999px;padding:10px 18px;text-decoration:none!important;font-size:15px!important;white-space:nowrap;color:#F5F3EE;font-family:Inter!important;text-transform:none!important;letter-spacing:0!important;font-weight:600}
+.sf-wl .soldh em:hover{background:#F5F3EE;color:#121316}
+.sf-wl p{color:#A3A6AD;margin:16px 0 8px}.sf-wl ul{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:24px}.sf-wl li{break-inside:avoid;border-top:1px solid #34363c;padding:8px 0}
+.sf-wl li summary{display:flex;gap:10px;align-items:baseline;cursor:pointer;color:#F5F3EE}.sf-wl li summary em,.sf-wl li .nm{font-size:13px;color:#A3A6AD;font-style:normal}
+.sf-wl form{display:flex;gap:8px;margin-top:8px}.sf-wl input{flex:1;min-width:0;height:40px;padding:0 12px;border-radius:4px;border:1px solid #A3A6AD;background:#121316;color:#F5F3EE}.sf-wl form button{height:40px;padding:0 16px;border-radius:4px;border:0;background:#F5F3EE;color:#121316;font-weight:600}
+.sf-wl .note{color:#F5F3EE}
+.sf-wl{min-width:0}.sf-wl .sold{border:0;padding:0;margin:0;min-width:0}.sf-wl .sold .soldh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0}
+.sf-wl .sold ul{columns:2 240px}.sf-wl .sold li{border-bottom:0}.sf-wl .sold li summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;padding:10px 0}
+.sf-wl .sold summary b{color:#F5F3EE}.sf-wl .sold summary small{color:#A3A6AD}.sf-wl .sold li summary em{color:#A3A6AD;border-color:#4a4c52}.sf-wl .sold summary .nm{color:#F5F3EE;text-decoration-color:#9AA8CF}
+.sf-wl .sold input{background:#121316;color:#F5F3EE;border-color:#A3A6AD}.sf-wl .sold button{background:#F5F3EE;color:#121316}.sf-wl .sold>p{color:#A3A6AD}
+.famb header h2{font-size:clamp(26px,2.2vw,32px)!important}
+@media (max-width:860px){#fseg{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%}#fseg::-webkit-scrollbar{display:none}#fseg button{flex:none}}
+@media (max-width:860px){.sf-wl{grid-column:1/-1}.sf-wl .soldh{flex-direction:column;align-items:flex-start;gap:12px}}
+</style>"""
+
+
+def shop(s):
+    if 'ph.map(RX_CARD)' in s:
+        return s if 'id="rx-cards-shop"' in s else s.replace('</head>', SHOP_CSS + '\n</head>', 1)
+    a = s.index("ph.map(p=>'<div class=\"it3\"")
+    b = s.index("(tx.length?", a)
+    so_a = s.index("(so.length?'<details class=\"sold\">")
+    so_b = s.index(":'')+'</div></section>'}).join('')", so_a) + 4
+    sold_expr = s[so_a + len("(so.length?"):so_b - 4]  # the '<details class="sold">...' expression
+    wl = ("'<ul class=\"sf-g c3\">'+ph.map(RX_CARD).join('')+(so.length?'<li class=\"sf-wl\" style=\"--k:'+(3-ph.length%3)+'\">'+"
+          + sold_expr + "+'</li>':'')+'</ul>'+\n ")
+    s = s[:so_a] + s[so_b:]
+    s = re.sub(r"\+\s*\+'</div></section>'", "+'</div></section>'", s)  # no doubled "+"
+    s = s[:a] + wl + s[b:]
+    s = s.replace('</head>', SHOP_CSS + '\n</head>', 1)  # after rx-fix-1207, so it wins
+    return s
+
+
+# ---- product pages: "Also in" list rows become the shared card ----
+ITEM = re.compile(r'<div class="it2x"><a class="it2" href="([^"]+)"><img src="([^"]+)"[^>]*><h3>(.*?)<small>(.*?)</small></h3>'
+                  r'<span class="pr">\$(\d+)<small>\$\d+ at 5, \$(\d+) at 10</small></span></a>'
+                  r'<button class="btn btn-ink" type="button" data-qa="([^"]+)">[^<]*</button></div>')
+
+
+def pdp(s):
+    if 'class="sf-g also"' in s:
+        return s
+    m = re.search(r'<div class="list">((?:<div class="it2x">.*?</button></div>)+)</div>', s, re.S)
+    if not m:
+        return s
+    items = ITEM.findall(m.group(1))
+    if len(items) != m.group(1).count('class="it2x"'):
+        raise SystemExit('unparsed it2x item')
+    items = items[:4]  # one row, no orphan card; "See the family" links to the rest
+    s = re.sub(r'(<h2>Also in [^<]*<span>)\d+ more compounds?\.(</span>)', r'\1More from this family.\2', s)
+    m = re.search(r'<div class="list">((?:<div class="it2x">.*?</button></div>)+)</div>', s, re.S)
+    cards = ''.join(
+        f'<li class="sf-c"><a href="{h}"><span class="im"><img src="{img}" alt="RYXA Labs {n} {mg} vial" loading="lazy" width="800" height="1000"></span>'
+        f'<span class="bd"><b>{n}</b><span class="mg">{mg}</span><span class="pr"><strong>${p1}</strong><em>${p10} each at 10+</em></span></span></a>'
+        f'<button class="btn btn-ink qa" type="button" data-qa="{q}">Add to cart</button></li>'
+        for h, img, n, mg, p1, p10, q in items)
+    return s[:m.start()] + f'<ul class="sf-g also">{cards}</ul>' + s[m.end():]
+
+
+PDP_CSS = """<style id="rx-pdp5">
+.phero .w{min-height:0!important;padding-top:40px!important;padding-bottom:48px!important}
+.pdet{padding-top:8px!important;padding-bottom:64px!important}.pdet summary{font-size:19px!important;padding:18px 0!important}.pdet summary::after{font-size:24px!important}
+.lotp{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border:1px solid var(--line-i,#34363c);border-radius:6px;font-size:14px;color:var(--silver)}
+.lotp svg{flex:none;margin-top:2px}.lotp b{color:var(--bone);font-weight:600}.lotp a{color:var(--bone);white-space:nowrap;text-underline-offset:3px}
+</style>"""
+LOTP = ('<p class="lotp"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#9AA8CF" stroke-width="2"/></svg>'
+        '<span><b>Every lot tested.</b> Purity by HPLC, identity by mass spectrometry. <a href="lab-results.html">Find your lot\'s report</a></span></p>')
+
+
+def pdp_buy(s):
+    if 'id="rx-pdp5"' in s:
+        return s
+    s = s.replace('</head>', PDP_CSS + '\n</head>', 1)
+    return s.replace('<ul class="facts">', LOTP + '<ul class="facts">', 1)
+
+
+PULL = '<style id="rx-pull5">.pull{border:0!important;border-left:3px solid #9AA8CF!important;padding:4px 0 4px 20px!important}</style>'
+
+for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')) + sorted(glob.glob('c-*.html')):
+    s = open(f, encoding='utf-8').read()
+    if f.startswith('c-'):
+        o = s if 'id="rx-pull5"' in s else s.replace('</head>', PULL + '\n</head>', 1)
+        if o != s:
+            open(f, 'w', encoding='utf-8').write(o)
+        continue
+    o = head(s)
+    if f == 'shop.html':
+        o = shop(o)
+    if f.startswith('p-'):
+        o = pdp_buy(pdp(o))
+    if o != s:
+        open(f, 'w', encoding='utf-8').write(o)
+        print('updated', f)

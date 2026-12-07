@@ -46,6 +46,9 @@ for f in glob.glob('c-*.html'):
     s2 = re.sub(r'(<p class="acts hcta"[^>]*><a class="btn btn-bone" href="(?:p-[^"]+|price-list[^"]*)">)[^<]*(</a>)',
                 lambda m: m.group(1) + (('Buy %s, $%d a vial' if 'href="p-' in m.group(1) else 'See %s on the price list, $%d a vial') % (name, price)) + m.group(2), s)
     s2 = re.sub(r'(<a class="btn btn-ink" href="p-%s\.html">View [^<]*?), from \$\d+(</a>)' % re.escape(slug), r'\g<1>, $%d a vial\g<2>' % price, s2)
+    # one label everywhere (round 5): "Buy X, $P a vial" / "See X on the price list, $P a vial"
+    s2 = re.sub(r'(<a class="btn btn-ink" href="p-%s\.html">)View ([^<]*?), \$(\d+) a vial(</a>)' % re.escape(slug), r'\g<1>Buy \g<2>, $\g<3> a vial\g<4>', s2)
+    s2 = re.sub(r'(<a class="btn btn-ink" href="price-list\.html">See [^<]*? on the price list), from \$\d+(</a>)', r'\g<1>, $%d a vial\g<2>' % price, s2)
     if s2 != s: open(f, 'w', encoding='utf-8').write(s2)
 print('ok')
 
