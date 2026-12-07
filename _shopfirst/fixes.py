@@ -24,7 +24,7 @@ if MARK not in s:
                   "'<details class=\"sold\"><summary class=\"soldh\"><h3>Sold out for now<span>'+so.length+'</span></h3><em>Join a waitlist</em></summary>")
     s = s.replace("</details></li>').join('')+'</ul></div>':'')", "</details></li>').join('')+'</ul></details>':'')")
     s = s.replace("if(d.tagName==='DETAILS'&&d.open){", "if(d.tagName==='DETAILS'&&d.open&&!d.classList.contains('sold')){")
-    s = s.replace("<h3>Sold out for now<span>'+so.length+'</span></h3><em>", "<h3>Sold out for now<span>'+so.length+' other '+(so.length>1?'sizes and compounds':'item')+'</span></h3><em>")
+    s = s.replace("<h3>Sold out for now<span>'+so.length+'</span></h3><em>", "<h3>Waitlist<span>'+so.length+' more '+(so.length>1?'sizes and compounds coming':'coming')+'</span></h3><em>")
     s = s.replace('loading="lazy" width="800" height="1000"></div><h3>', 'width="800" height="1000"></div><h3>')
     s = s.replace('</head>', MARK + '@media (max-width:560px){.shelf3{grid-template-columns:1fr 1fr;gap:32px 12px}.it3 .st{height:190px}.it3 h3{font-size:17px}.it3 .pk3{display:none}.it3 .addb{font-size:14px;padding:0 12px;gap:6px}.it3 .addb span:first-child{white-space:nowrap}}'
                   '.soldh h3 span{margin-left:10px;font:400 13px Inter;color:#5d6069}'
