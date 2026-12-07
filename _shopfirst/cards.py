@@ -111,3 +111,48 @@ for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')) + sorted(gl
     if o != s:
         open(f, 'w', encoding='utf-8').write(o)
         print('updated', f)
+
+
+# ---- Round 6 (judge v5 = 7/10): one waitlist line, less repetition, payment line, no stray tier dash ----
+R6_ALL = """<style id="rx-r6">.foot .ftrust{display:none}</style>"""
+R6_SHOP = """<style id="rx-r6s">
+.sf-wl{display:none}
+.wlall{padding:8px var(--pad) 56px;background:var(--bone)}
+.wlall .sold{border-top:1px solid #d9d6cf;padding-top:20px;margin:0}
+.wlall .soldh h3{font:600 17px Inter}.wlall .soldh h3 span{display:none}
+.wlall .soldh em{font-family:Inter!important;text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600;border:0!important;padding:0!important;color:var(--ink)!important;text-decoration:underline!important;text-underline-offset:4px}
+@media (max-width:860px){#fseg{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}}
+</style>"""
+R6_PDP = """<style id="rx-r6p">.tiers li.on .p::before{display:none!important}.payl{margin:10px 0 0;font-size:14px;color:var(--silver)}.payl b{color:var(--bone);font-weight:600}</style>"""
+PAYL = '<p class="payl"><b>Pay by Interac e-Transfer or Bitcoin.</b> No card needed.</p>'
+
+
+def r6(f, s):
+    if 'id="rx-r6"' in s:
+        return s
+    s = s.replace('</head>', R6_ALL + '\n</head>', 1)
+    if f == 'shop.html':
+        s = s.replace('</head>', R6_SHOP + '\n</head>', 1)
+        # one quiet waitlist after the last family, instead of one dark slab per family
+        a = s.index("(so.length?'<li class=\"sf-wl\"")
+        b = s.index("+'</li>':'')", a) + len("+'</li>':'')")
+        s = s[:a] + "''" + s[b:]
+        s = s.replace("'<ul class=\"sf-g c3\">'", "'<ul class=\"sf-g'+(ph.length%3===1?'':' c3')+'\">'", 1)  # 7 cards: 4+3, not 3+3+1
+        s = s.replace("}).join('');\nsh.addEventListener('toggle'",
+                      "}).join('')+'<section class=\"wlall\"><details class=\"sold\"><summary class=\"soldh\"><h3>Looking for another compound or size?</h3><em>Join a waitlist</em></summary><p>Leave your email on any of these. We write once, the day it is back or opens for preorder.</p><ul>'+"
+                      "SOLD.map(s=>'<li><details><summary><span class=\"cn\"><b>'+s[1]+'</b> <small>'+s[2]+'</small></span><em>Sold out</em><span class=\"nm\">Join the waitlist</span></summary><form data-notify=\"'+s[0]+'\"><input type=\"email\" required autocomplete=\"email\" placeholder=\"Your email\" aria-label=\"Your email, for '+s[1]+' '+s[2]+'\"><button type=\"submit\">Join</button></form></details></li>').join('')+'</ul></details></section>';\nsh.addEventListener('toggle'", 1)
+        if 'class=\\"wlall\\"' not in s and 'class="wlall"' not in s:
+            raise SystemExit('waitlist line not placed')
+        # the "Before you fill a cart" block repeats the product pages
+        s = re.sub(r'<section class="sec ink"><div class="two"><h2>Before you fill a cart\..*?</section>\n?', '', s, count=1, flags=re.S)
+    if f.startswith('p-'):
+        s = s.replace('</head>', R6_PDP + '\n</head>', 1)
+        s = s.replace('<p class="lotp">', PAYL + '<p class="lotp">', 1)
+    return s
+
+
+for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
+    s = open(f, encoding='utf-8').read()
+    o = r6(f, s)
+    if o != s:
+        open(f, 'w', encoding='utf-8').write(o)

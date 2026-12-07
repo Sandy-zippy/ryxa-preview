@@ -29,14 +29,15 @@ CSS = """<style>
 .sf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}
 .sf-top h2{font:700 clamp(28px,3vw,40px)/1 Archivo;font-stretch:112%;position:static}
 .sf-top h2 span{display:block;font-weight:300;color:#8a8d94}
-.sf-top a{color:var(--ink);font:600 15px Inter;text-underline-offset:4px}
+.sf-top a{white-space:nowrap;color:var(--ink);font:600 15px Inter;text-underline-offset:4px}
 .sf-more{margin-top:28px;text-align:center}.sf-more .btn{min-width:240px}
 .sf-fam{background:#fff;color:var(--ink);padding:56px var(--pad);border-top:1px solid #e7e4dd}
 .sf-fam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.sf-fam li a{display:grid;grid-template-columns:1fr 118px;align-items:center;gap:8px;background:var(--ink);color:var(--bone);border-radius:6px;padding:0 0 0 20px;height:132px;overflow:hidden;text-decoration:none;transition:background .15s}
+.sf-fam li a{display:block;position:relative;background:var(--ink);color:var(--bone);border-radius:6px;padding:22px 20px;height:200px;overflow:hidden;text-decoration:none;transition:background .15s}
+.sf-fam li a span{position:relative;z-index:1;display:block;max-width:60%}
 .sf-fam li a:hover{background:var(--graphite)}
 .sf-fam b{font:700 19px/1.15 Archivo;font-stretch:108%;display:block}.sf-fam small{display:block;margin-top:6px;font:400 13px 'IBM Plex Mono',monospace;color:var(--silver)}
-.sf-fam img{width:200px;max-width:none;height:auto;margin:58px 0 0 -42px}
+.sf-fam img{position:absolute;right:-34px;bottom:-70px;width:200px;max-width:none;height:auto}
 .sf-proof{background:var(--ink);color:var(--bone);padding:56px var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .sf-proof h3{font:700 20px Archivo;font-stretch:108%}.sf-proof p{margin:10px 0 0;color:#c9c7c2;font-size:15px;max-width:34ch}
 .sf-proof a{color:var(--bone);display:inline-block;margin-top:12px;font:600 14px Inter;text-underline-offset:4px}
@@ -47,7 +48,7 @@ CSS = """<style>
 .sf-ladder div small{color:#6c6f76;font-size:13px}
 @media (max-width:1100px){.sf-fam ul{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.sf-hero .w{grid-template-columns:1fr;padding-top:32px;gap:24px;padding-bottom:36px}.sf-hero .vis{order:2;height:210px}.sf-hero .vis img{margin:0 -40px}.sf-hero p.l{margin:12px 0 20px;font-size:16px}
-.sf-shop,.sf-fam,.sf-proof{padding:40px var(--pad)}.sf-fam ul{gap:10px}.sf-fam li a{grid-template-columns:1fr;padding:16px;height:auto}.sf-fam img{display:none}
+.sf-shop,.sf-fam,.sf-proof{padding:40px var(--pad)}.sf-fam ul{gap:10px}.sf-fam li a{padding:16px;height:auto}.sf-fam li a span{max-width:none}.sf-fam img{display:none}
 .sf-proof{grid-template-columns:1fr;gap:28px}.sf-ladder{grid-template-columns:1fr 1fr 1fr}.sf-ladder h3{grid-column:1/-1}}
 </style>"""
 
@@ -65,7 +66,7 @@ body = f"""{CSS}
 <p class="l">19 compounds, shipped from Vancouver. Every lot comes with its own lab report.</p>
 <p class="acts"><a class="btn btn-bone" href="shop.html">Shop all 19</a><a class="btn btn-line" href="price-list.html">Price list</a></p>
 </div><div class="vis trio" aria-hidden="true"><img src="v/tb-500.webp" alt="" width="800" height="1000"><img src="v/bpc-157.webp" alt="" width="800" height="1000"><img src="v/kpv.webp" alt="" width="800" height="1000"></div></div></section>
-<section class="sf-shop" id="shop"><div class="sf-top"><h2>Best sellers<span>8 of 19 compounds</span></h2><a href="shop.html">Shop all 19</a></div>
+<section class="sf-shop" id="shop"><div class="sf-top"><h2>Featured<span>From all four families</span></h2><a href="shop.html">Shop all 19</a></div>
 <ul class="sf-g" id="sfg"></ul>
 <p class="sf-more"><a class="btn btn-ink" href="shop.html">Shop all 19 compounds</a></p>
 </section>

@@ -792,6 +792,15 @@ dl dd,dl dd.mono,.seq{min-width:0;overflow-wrap:anywhere}dl>div{min-width:0}
 @media (max-width:860px){#fseg{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%}#fseg::-webkit-scrollbar{display:none}#fseg button{flex:none}}
 @media (max-width:860px){.sf-wl{grid-column:1/-1}.sf-wl .soldh{flex-direction:column;align-items:flex-start;gap:12px}}
 </style>
+<style id="rx-r6">.foot .ftrust{display:none}</style>
+<style id="rx-r6s">
+.sf-wl{display:none}
+.wlall{padding:8px var(--pad) 56px;background:var(--bone)}
+.wlall .sold{border-top:1px solid #d9d6cf;padding-top:20px;margin:0}
+.wlall .soldh h3{font:600 17px Inter}.wlall .soldh h3 span{display:none}
+.wlall .soldh em{font-family:Inter!important;text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600;border:0!important;padding:0!important;color:var(--ink)!important;text-decoration:underline!important;text-underline-offset:4px}
+@media (max-width:860px){#fseg{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}}
+</style>
 </head><body class="fsbp">
 <a class="skip" href="#main">Skip to the page</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mol" viewBox="-30 -24 60 58"><g stroke="#A3A6AD" stroke-linecap="round"><path d="M0 0L-17 -11" stroke-width="3.2"/><path d="M0 0L16 -10" stroke-width="3.2"/><path d="M0 0L0 17" stroke-width="3.2"/><path d="M0 17L9 26" stroke-width="2.2"/></g><circle cx="-17" cy="-11" r="7.4" fill="#F5F3EE"/><circle cx="16" cy="-10" r="6.4" fill="#9AA8CF"/><circle cx="0" cy="17" r="7" fill="#F5F3EE"/><circle cx="9" cy="26" r="3.8" fill="#A3A6AD"/><circle cx="0" cy="0" r="9.2" fill="#9AA8CF"/></symbol></svg>
@@ -809,8 +818,7 @@ dl dd,dl dd.mono,.seq{min-width:0;overflow-wrap:anywhere}dl>div{min-width:0}
 <div class="ctl"><div class="w">
  <div class="seg" id="fseg" role="group" aria-label="Show a family"></div>
 </div></div>
-<div id="shelves" class="bone"></div><section class="sec ink"><div class="two"><h2>Before you fill a cart.<span>Three straight answers.</span></h2><div><div class="qa"><div><strong>Yes.</strong><span><h3>Is every compound here tested?</h3><p>Purity by HPLC at 98% or higher and identity by mass spectrometry, or the lot is not released. The same rule for every vial on this page.</p></span></div><div><strong>Yes.</strong><span><h3>Is this the price I pay?</h3><p>Canadian dollars, per vial. Cheaper at 5 and at 10 of the same compound. No timers, and shipping is free over $200.</p></span></div><div><strong>No.</strong><span><h3>Will my parcel cross a border?</h3><p>Everything ships from Vancouver. No customs stop, no duty, no brokerage fee.</p></span></div></div></div></div></section>
-</main>
+<div id="shelves" class="bone"></div></main>
 <footer class="foot"><div class="lat" aria-hidden="true"></div>
 <div class="ftrust"><span><b>Tested lot by lot</b>Purity by HPLC, identity by mass spec</span><span><b>Reports for members</b>Both certificates, free to join</span><span><b>Ships from Vancouver</b>Monday to Thursday, tracked</span><span><b>No border to cross</b>No customs, duty or brokerage</span></div>
 <div class="g">
@@ -880,8 +888,8 @@ const sh=document.getElementById('shelves'),fseg=document.getElementById('fseg')
 fseg.innerHTML='<button type="button" data-f="all">All</button>'+FAM.map(f=>'<button type="button" data-f="'+f[0]+'" style="--c:var(--'+f[2]+')"><i></i>'+f[1]+'</button>').join('');
 sh.innerHTML=FAM.map(f=>{const it=P.filter(p=>p[3]===f[0]),ph=it.filter(p=>p[4]),tx=it.filter(p=>!p[4]),so=SOLD.filter(s=>s[3]===f[0]);
  return '<section class="famb" id="'+f[0].toLowerCase()+'" data-f="'+f[0]+'" style="--c:var(--'+f[2]+')"><header><span class="chip">'+f[0]+'</span><h2>'+f[1].replace('&','&amp;')+'<span>'+it.length+' compounds.</span></h2><p>'+NOTE[f[0]]+'</p></header><div class="shelf3">'+
- '<ul class="sf-g c3">'+ph.map(RX_CARD).join('')+(so.length?'<li class="sf-wl" style="--k:'+(3-ph.length%3)+'">'+'<details class="sold"><summary class="soldh"><h3>Waitlist<span>'+so.length+' more '+(so.length>1?'sizes and compounds coming':'coming')+'</span></h3><em>Join a waitlist</em></summary><p>Leave your email on any of these. We write once, the day it is back or opens for preorder.</p><ul>'+so.map(s=>'<li><details><summary><span class="cn"><b>'+s[1]+'</b> <small>'+s[2]+'</small></span><em>Sold out</em><span class="nm">Join the waitlist</span></summary><form data-notify="'+s[0]+'"><input type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email, for '+s[1]+' '+s[2]+'"><button type="submit">Join</button></form></details></li>').join('')+'</ul></details>'+'</li>':'')+'</ul>'+
- (tx.length?'<p class="next"><b>Also on the price list</b>'+tx.map(p=>p[1]+' '+p[2]).join(' and ')+'. <a href="price-list.html#'+f[0].toLowerCase()+'">See their prices</a></p>':'')+'</div></section>'}).join('');
+ '<ul class="sf-g'+(ph.length%3===1?'':' c3')+'">'+ph.map(RX_CARD).join('')+''+'</ul>'+
+ (tx.length?'<p class="next"><b>Also on the price list</b>'+tx.map(p=>p[1]+' '+p[2]).join(' and ')+'. <a href="price-list.html#'+f[0].toLowerCase()+'">See their prices</a></p>':'')+'</div></section>'}).join('')+'<section class="wlall"><details class="sold"><summary class="soldh"><h3>Looking for another compound or size?</h3><em>Join a waitlist</em></summary><p>Leave your email on any of these. We write once, the day it is back or opens for preorder.</p><ul>'+SOLD.map(s=>'<li><details><summary><span class="cn"><b>'+s[1]+'</b> <small>'+s[2]+'</small></span><em>Sold out</em><span class="nm">Join the waitlist</span></summary><form data-notify="'+s[0]+'"><input type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email, for '+s[1]+' '+s[2]+'"><button type="submit">Join</button></form></details></li>').join('')+'</ul></details></section>';
 sh.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.open&&!d.classList.contains('sold')){sh.querySelectorAll('.sold details[open]').forEach(x=>{if(x!==d)x.open=false});const i=d.querySelector('input');i&&i.focus({preventScroll:true})}},true);
 sh.addEventListener('submit',e=>{const f=e.target.closest('form[data-notify]');if(!f)return;e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}const s=SOLD.find(x=>x[0]===f.dataset.notify);let o=f.nextElementSibling;if(!o||!o.hasAttribute('data-ok')){o=document.createElement('p');o.className='note';o.setAttribute('data-ok','');o.setAttribute('role','status');f.after(o)}o.textContent='Done. You are on the waitlist. We email you once when '+s[1]+' '+s[2]+' is back or opens for preorder.'});
 function draw(){document.querySelectorAll('.famb').forEach(s=>s.hidden=fam!=='all'&&s.dataset.f!==fam);[...fseg.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fam))}
