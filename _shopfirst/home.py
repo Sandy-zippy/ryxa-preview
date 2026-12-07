@@ -63,7 +63,7 @@ tiles = ''.join(f'<li><a href="shop.html#{k}"><span><b>{n.replace("&", "&amp;")}
 body = f"""{CSS}
 <section class="sf-hero"><div class="w"><div class="t">
 <h1>Research peptides.<span>Tested every lot.</span></h1>
-<p class="l">19 compounds, shipped from Vancouver. Every lot comes with its own lab report.</p>
+<p class="l">19 compounds, shipped from Vancouver. Every lot is tested before it ships.</p>
 <p class="acts"><a class="btn btn-bone" href="shop.html">Shop all 19</a><a class="btn btn-line" href="price-list.html">Price list</a></p>
 </div><div class="vis trio" aria-hidden="true"><img src="v/tb-500.webp" alt="" width="800" height="1000"><img src="v/bpc-157.webp" alt="" width="800" height="1000"><img src="v/kpv.webp" alt="" width="800" height="1000"></div></div></section>
 <section class="sf-shop" id="shop"><div class="sf-top"><h2>Featured<span>From all four families</span></h2></div>
@@ -72,7 +72,7 @@ body = f"""{CSS}
 </section>
 <section class="sf-fam"><div class="sf-top"><h2>Shop by family</h2></div><ul>{tiles}</ul></section>
 <section class="sf-proof"><div><h3>A lab report for every lot</h3><p>Each lot is tested for identity and purity before it ships. The report is matched to the lot number.</p><a href="lab-results.html">See the lab results</a></div>
-<div><h3>Your lot, your report</h3><p>The vial you receive carries its lot number. Match it to its report on the lab results page.</p><a href="how-lot-numbers-work.html">How lot numbers work</a></div>
+<div><h3>Reports free to members</h3><p>A free member account opens both certificates for the lot you receive.</p><a href="members.html">Join free</a></div>
 <div><h3>Shipped from Vancouver</h3><p>Orders before 2 PM Pacific, Monday to Thursday, are packed the same day. Canada only.</p><a href="shipping.html">Shipping details</a></div></section>
 <section class="sf-ladder"><h3>Buy more, pay less.<span>Example: BPC-157, per vial.</span></h3><div><strong>$85</strong><small>1 to 4 vials of BPC-157</small></div><div><strong>$80</strong><small>each for 5 or more</small></div><div><strong>$75</strong><small>each for 10 or more</small></div></section>
 """

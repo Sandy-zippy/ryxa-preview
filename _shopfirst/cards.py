@@ -84,7 +84,7 @@ PDP_CSS = """<style id="rx-pdp5">
 .lotp svg{flex:none;margin-top:2px}.lotp b{color:var(--bone);font-weight:600}.lotp a{color:var(--bone);white-space:nowrap;text-underline-offset:3px}
 </style>"""
 LOTP = ('<p class="lotp"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#9AA8CF" stroke-width="2"/></svg>'
-        '<span><b>Every lot tested.</b> Purity by HPLC, identity by mass spectrometry. <a href="lab-results.html">Find your lot\'s report</a></span></p>')
+        '<span><b>Every lot tested.</b> Purity by HPLC, identity by mass spectrometry. Both certificates for your lot are free to open with a member account. <a href="members.html">Join free</a></span></p>')
 
 
 def pdp_buy(s):
@@ -121,7 +121,7 @@ R6_SHOP = """<style id="rx-r6s">
 .wlall .sold{border-top:0;padding-top:20px;margin:0}
 .wlall .soldh h3{font:600 17px Inter}.wlall .soldh h3 span{display:none}
 .wlall .soldh em{font-family:Inter!important;text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600;border:0!important;padding:0!important;color:var(--ink)!important;text-decoration:underline!important;text-underline-offset:4px}
-@media (max-width:860px){#fseg{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}}
+@media (max-width:860px){#fseg{flex-wrap:wrap!important;overflow:visible!important}}
 </style>"""
 R6_PDP = """<style id="rx-r6p">.tiers li.on .p::before{display:none!important}.payl{margin:10px 0 0;font-size:14px;color:var(--silver)}.payl b{color:var(--bone);font-weight:600}</style>"""
 PAYL = '<p class="payl"><b>Pay by Interac e-Transfer or Bitcoin.</b> No card needed.</p>'
@@ -167,7 +167,7 @@ R7_SHOP = """<style id="rx-r7s">
 </style>"""
 R7_PDP = """<style id="rx-r7p">
 .call{display:none!important}
-.thumbs{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
+.thumbs{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:row;gap:10px;z-index:3}
 .thumbs button{width:64px;height:80px;padding:0;border:1px solid #34363c;border-radius:6px;background:#1E2024 center/cover no-repeat;cursor:pointer;opacity:.75}
 .thumbs button[aria-pressed=true]{border-color:#9AA8CF;opacity:1}
 .thumbs .t2{background-size:300%;background-position:50% 64%}
@@ -180,7 +180,7 @@ R7_JS = """<script>(function(){var st=document.getElementById('stage'),v=documen
 var z=document.createElement('div');z.className='lz';z.style.backgroundImage=u;z.setAttribute('role','img');z.setAttribute('aria-label','Label close-up');st.appendChild(z);
 var t=document.createElement('div');t.className='thumbs';t.innerHTML='<button type="button" class="t1" aria-pressed="true" aria-label="Whole vial"></button><button type="button" class="t2" aria-pressed="false" aria-label="Label close-up"></button>';
 [].forEach.call(t.children,function(b,i){b.style.backgroundImage=u;b.onclick=function(){st.classList.toggle('zm',i===1);[].forEach.call(t.children,function(x){x.setAttribute('aria-pressed',x===b)})}});st.appendChild(t)})();</script>"""
-R7_CARD = """<style id="rx-r7c">.sf-c .im{background:#ECEBE6}.sf-c[data-f="RX-01"] .im{background:#E9EBF1}.sf-c[data-f="RX-02"] .im{background:#ECEBE6}.sf-c[data-f="RX-03"] .im{background:#E7E8EC}.sf-c[data-f="RX-04"] .im{background:#EFECE7}</style>"""
+R7_CARD = """<style id="rx-r7c">.sf-c .im{background:#ECEBE6}</style>"""
 
 
 def r7(f, s):
