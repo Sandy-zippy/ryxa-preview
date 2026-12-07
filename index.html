@@ -769,7 +769,7 @@ dl dd,dl dd.mono,.seq{min-width:0;overflow-wrap:anywhere}dl>div{min-width:0}
 .sf-hero h1 span{display:block;font-weight:300;color:var(--silver)}
 .sf-hero p.l{margin:18px 0 26px;font-size:18px;color:#c9c7c2;max-width:440px}
 .sf-hero .acts{display:flex;gap:12px;flex-wrap:wrap}
-.sf-hero img{width:100%;height:auto;display:block;border-radius:4px}
+
 .sf-shop{background:var(--bone);color:var(--ink);padding:56px var(--pad) 64px}
 .sf-top{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:22px}
 .sf-top h2{font:700 clamp(28px,3vw,40px)/1 Archivo;font-stretch:112%;position:static}
@@ -801,7 +801,7 @@ dl dd,dl dd.mono,.seq{min-width:0;overflow-wrap:anywhere}dl>div{min-width:0}
 .sf-ladder div{font:500 15px Inter}.sf-ladder div strong{display:block;font:600 26px 'IBM Plex Mono',monospace}
 .sf-ladder div small{color:#6c6f76;font-size:13px}
 @media (max-width:1100px){.sf-g{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:860px){.sf-hero .w{grid-template-columns:1fr;padding-top:32px}.sf-hero .w{gap:24px;padding-bottom:36px}.sf-hero img{aspect-ratio:16/9;object-fit:cover}.sf-hero p.l{margin:12px 0 20px;font-size:16px}.sf-c .nm{flex-direction:column;gap:0}
+@media (max-width:860px){.sf-hero .w{grid-template-columns:1fr;padding-top:32px}.sf-hero .w{gap:24px;padding-bottom:36px}.sf-hero .vis{display:none}.sf-hero p.l{margin:12px 0 20px;font-size:16px}.sf-c .nm{flex-direction:column;gap:0}
 .sf-g{grid-template-columns:1fr 1fr;gap:10px}.sf-c .bd{padding:10px 10px 0}.sf-c b{font-size:15px}.sf-c .pr strong{font-size:17px}.sf-c .pr em{display:none}.sf-c .btn{margin:10px;height:40px;font-size:14px}
 .sf-ladder{grid-template-columns:1fr 1fr 1fr}.sf-ladder h3{grid-column:1/-1}.sf-f{overflow-x:auto;flex-wrap:nowrap;width:100%}.sf-f button{flex:none}}
 </style>
@@ -809,10 +809,10 @@ dl dd,dl dd.mono,.seq{min-width:0;overflow-wrap:anywhere}dl>div{min-width:0}
 <h1>Research peptides.<span>Tested every lot.</span></h1>
 <p class="l">19 compounds, shipped from Vancouver. Every lot comes with its own lab report.</p>
 <p class="acts"><a class="btn btn-bone" href="#shop">Shop all 19</a><a class="btn btn-line" href="price-list.html">Price list</a></p>
-</div><div class="vis"><img src="ph/trio.webp" alt="RYXA Labs BPC-157, KPV and GHK-Cu vials" width="1600" height="1000"></div></div></section>
+</div><div class="vis trio" aria-hidden="true"><img src="v/tb-500.webp" alt="" width="800" height="1000"><img src="v/bpc-157.webp" alt="" width="800" height="1000"><img src="v/kpv.webp" alt="" width="800" height="1000"></div></div></section>
 <section class="sf-shop" id="shop"><div class="sf-top"><h2>Shop<span>19 compounds</span></h2><div class="sf-f" role="group" aria-label="Filter by family"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="RX-01" aria-pressed="false"><i style="--c:var(--amber)"></i>Repair & recovery</button><button type="button" data-f="RX-02" aria-pressed="false"><i style="--c:var(--teal)"></i>Metabolic & longevity</button><button type="button" data-f="RX-03" aria-pressed="false"><i style="--c:var(--violet)"></i>Cognitive</button><button type="button" data-f="RX-04" aria-pressed="false"><i style="--c:var(--coral)"></i>Aesthetic & wellness</button></div></div>
 <ul class="sf-g" id="sfg"></ul>
-<p class="sf-soon">Coming soon: VIP, Kisspeptin, AHK-Cu. <a href="shop.html#soon">Get notified</a></p></section>
+<p class="sf-soon">Also on the price list: MT-2 and PT-141. <a href="price-list.html#rx-04">See their prices</a></p></section>
 <section class="sf-ladder"><h3>Buy more, pay less.<span>Every compound gets cheaper per vial.</span></h3><div><strong>$85</strong><small>1 to 4 vials of BPC-157</small></div><div><strong>$80</strong><small>each for 5 or more</small></div><div><strong>$75</strong><small>each for 10 or more</small></div></section>
 <section class="hs bone plain pside"><div class="w"><div class="t"><h2>Straight answers<span>before you buy.</span></h2><p class="lede">The six we hear most. The full list has the rest.</p></div><div class="pb"><div class="faq"><details><summary>Who can buy from RYXA Labs?</summary><p>Researchers, laboratories, institutions and businesses aged 19 or older who will use our products for laboratory research only. You confirm this at checkout.</p></details><details><summary>What purity do you guarantee?</summary><p>98% or higher by HPLC, or the lot is not released. Members can open the certificate for the lot they received.</p></details><details><summary>When will my order ship?</summary><p>Within 1 to 2 business days if you order before 2 PM Pacific. We ship Monday to Thursday only.</p></details><details><summary>How do I pay?</summary><p>Interac e-Transfer or crypto, in Canadian dollars. Approved institutions can pay by invoice.</p></details><details><summary>Can I cancel or return an order?</summary><p>Yes, you can cancel free before it ships. No returns, but we replace or refund damaged, incorrect, lost or out-of-specification orders.</p></details><details><summary>Can you tell me how to dose or use a product?</summary><p>No. Our products are for laboratory research only, and we do not give dosing, administration or preparation advice.</p></details></div><p class="acts"><a class="btn btn-ink" href="faq.html">All questions</a><span class="fine">Still stuck? Text or call <a href="tel:+16722303023">672-230-3023</a>.</span></p></div></div></section>
 </main>
@@ -883,8 +883,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="wa.js" defer></script>
 <script>
 (function(){const g=document.getElementById('sfg');const C={"RX-01":"var(--amber)","RX-02":"var(--teal)","RX-03":"var(--violet)","RX-04":"var(--coral)"};
-g.innerHTML=P.map(p=>{const img='ph/'+p[0]+'.webp';const pr=p[5];
-return '<li class="sf-c" data-f="'+p[3]+'"><a href="'+RX_HREF(p)+'"><span class="im"><img src="'+img+'" alt="RYXA Labs '+p[1]+' '+p[2]+' vial" loading="lazy" width="640" height="800"></span><span class="bd"><span class="nm"><b>'+p[1]+'</b><span class="mg">'+p[2]+'</span></span><span class="chip" style="--c:'+C[p[3]]+'">'+p[3]+'</span><span class="pr"><strong>'+money(pr[0])+'</strong><em>'+money(pr[2])+' each for 10+</em></span></span></a><button class="btn btn-ink qa" type="button" data-qa="'+p[0]+'">Add to cart</button></li>'}).join('');
+g.innerHTML=P.filter(p=>p[4]).map((p,i)=>{const img=RX_IMG(p[4]);const pr=p[5];
+return '<li class="sf-c" data-f="'+p[3]+'"><a href="'+RX_HREF(p)+'"><span class="im"><img src="'+img+'" alt="RYXA Labs '+p[1]+' '+p[2]+' vial" '+(i>7?'loading="lazy" ':'')+'width="800" height="1000"></span><span class="bd"><span class="nm"><b>'+p[1]+'</b><span class="mg">'+p[2]+'</span></span><span class="chip" style="--c:'+C[p[3]]+'">'+p[3]+'</span><span class="pr"><strong>'+money(pr[0])+'</strong><em>'+money(pr[2])+' each for 10+</em></span></span></a><button class="btn btn-ink qa" type="button" data-qa="'+p[0]+'">Add to cart</button></li>'}).join('');
 document.querySelectorAll('.sf-f button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sf-f button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 g.querySelectorAll('.sf-c').forEach(c=>c.hidden=b.dataset.f!=='all'&&c.dataset.f!==b.dataset.f)});
 })();
