@@ -14,7 +14,7 @@ i = main.index('Who can buy from RYXA Labs?')
 faq = main[main.rfind('<section', 0, i):main.index('</section>', i) + 10].replace('<details open>', '<details>')
 tail = re.sub(r"<script>\n\(function\(\)\{const (?:g=document\.getElementById\('sfg'\)|F=).*?</script>\n", '', tail, flags=re.S)
 
-FEAT = ['bpc-157', 'tb-500', 'bpc-157-tb-500', 'retatrutide', 'ghk-cu', 'glow', 'semax', 'nad']
+FEAT = ['bpc-157', 'tb-500', 'retatrutide', 'ghk-cu']
 FAMS = [('rx-01', 'Repair & recovery', 6, 'bpc-157'), ('rx-02', 'Metabolic & longevity', 7, 'retatrutide'),
         ('rx-03', 'Cognitive', 3, 'semax'), ('rx-04', 'Aesthetic & wellness', 3, 'ghk-cu')]
 
@@ -31,7 +31,10 @@ CSS = """<style>
 .sf-top h2 span{display:block;font-weight:300;color:#8a8d94}
 .sf-top a{white-space:nowrap;color:var(--ink);font:600 15px Inter;text-underline-offset:4px}
 .sf-more{margin-top:28px;text-align:center}.sf-more .btn{min-width:240px}
-.sf-fam{background:#fff;color:var(--ink);padding:56px var(--pad);border-top:1px solid #e7e4dd}
+.foot .ftrust{display:none}
+.sf-fam{background:#fff;color:var(--ink);padding:48px var(--pad)}
+.sf-trust{background:var(--graphite);color:var(--bone);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--pad);border-top:1px solid #2a2c31}.sf-trust span{padding:20px 20px 20px 0;font-size:14px;color:var(--silver)}.sf-trust span+span{padding-left:20px;border-left:1px solid #2a2c31}.sf-trust b{display:block;color:var(--bone);font-weight:600;margin-bottom:2px}
+@media (max-width:860px){.sf-trust{grid-template-columns:1fr 1fr}.sf-trust span{padding:14px 12px 14px 0!important;border-left:0!important;font-size:13px}}
 .sf-fam ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .sf-fam li a{display:block;position:relative;background:var(--ink);color:var(--bone);border-radius:6px;padding:22px 20px;height:200px;overflow:hidden;text-decoration:none;transition:background .15s}
 .sf-fam li a span{position:relative;z-index:1;display:block;max-width:60%}
@@ -48,7 +51,7 @@ CSS = """<style>
 .sf-ladder div small{color:#6c6f76;font-size:13px}
 @media (max-width:1100px){.sf-fam ul{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.sf-hero .w{grid-template-columns:1fr;padding-top:32px;gap:24px;padding-bottom:36px}.sf-hero .vis{order:2;height:210px}.sf-hero .vis img{margin:0 -40px}.sf-hero p.l{margin:12px 0 20px;font-size:16px}
-.sf-shop,.sf-fam,.sf-proof{padding:40px var(--pad)}.sf-fam ul{gap:10px}.sf-fam li a{padding:16px;height:150px}.sf-fam li a span{max-width:none}.sf-fam li a{height:130px!important}.sf-fam li a img{height:110px;right:4px}
+.sf-shop,.sf-fam,.sf-proof{padding:40px var(--pad)}.sf-fam ul{gap:10px}.sf-fam li a{padding:16px;height:150px}.sf-fam li a span{max-width:none}.sf-fam li a{height:112px!important}.sf-fam li a span{max-width:none!important}.sf-fam li a img{display:none}.sf-fam li a i{left:auto;right:14px;bottom:10px}
 .sf-proof{grid-template-columns:1fr;gap:28px}.sf-ladder{grid-template-columns:1fr 1fr 1fr}.sf-ladder h3{grid-column:1/-1}}
 </style>"""
 
@@ -66,11 +69,12 @@ body = f"""{CSS}
 <p class="l">19 compounds, shipped from Vancouver. Every lot is tested before it ships.</p>
 <p class="acts"><a class="btn btn-bone" href="shop.html">Shop all 19</a><a class="btn btn-line" href="price-list.html">Price list</a></p>
 </div><div class="vis trio" aria-hidden="true"><img src="v/tb-500.webp" alt="" width="800" height="1000"><img src="v/bpc-157.webp" alt="" width="800" height="1000"><img src="v/kpv.webp" alt="" width="800" height="1000"></div></div></section>
-<section class="sf-shop" id="shop"><div class="sf-top"><h2>Featured<span>From all four families</span></h2></div>
+<section class="sf-trust"><span><b>Tested lot by lot</b>Purity by HPLC, identity by mass spec</span><span><b>Reports for members</b>Both certificates, free to join</span><span><b>Ships from Vancouver</b>Monday to Thursday, tracked</span><span><b>No border to cross</b>No customs, duty or brokerage</span></section>
+<section class="sf-fam"><div class="sf-top"><h2>Shop by family</h2></div><ul>{tiles}</ul></section>
+<section class="sf-shop" id="shop"><div class="sf-top"><h2>Featured</h2></div>
 <ul class="sf-g" id="sfg"></ul>
 <p class="sf-more"><a class="btn btn-ink" href="shop.html">Shop all 19 compounds</a></p>
 </section>
-<section class="sf-fam"><div class="sf-top"><h2>Shop by family</h2></div><ul>{tiles}</ul></section>
 """
 body += faq
 

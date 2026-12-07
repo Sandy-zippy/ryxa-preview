@@ -273,3 +273,26 @@ for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
     o = r12(f, s)
     if o != s:
         open(f, 'w', encoding='utf-8').write(o)
+
+
+# ---- Round 13 (judge v12 = 8/10): shorter photo wells on desktop, shipping line at the button ----
+R13_ALL = """<style id="rx-r13">@media (min-width:861px){.sf-c .im{aspect-ratio:1/1}.sf-c .im img{object-fit:contain!important;transform:scale(1.06)!important;transform-origin:50% 50%!important}.sf-c:hover .im img{transform:scale(1.1)!important}}</style>"""
+R13_PDP = """<style id="rx-r13p">@media (min-width:861px){.phero .stage{min-height:0!important;align-self:start;padding:40px 0}.phero .vial{height:min(60vh,540px)!important}}@media (max-width:860px){.pdet{padding-top:0!important}}</style>"""
+SHIPL = '<p class="payl"><b>Ships from Vancouver, Monday to Thursday.</b> Free shipping over $200.</p>'
+
+
+def r13(f, s):
+    if 'id="rx-r13"' in s:
+        return s
+    s = s.replace('</head>', R13_ALL + '\n</head>', 1)
+    if f.startswith('p-'):
+        s = s.replace('</head>', R13_PDP + '\n</head>', 1)
+        s = s.replace(PAYL, PAYL + SHIPL, 1)
+    return s
+
+
+for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
+    s = open(f, encoding='utf-8').read()
+    o = r13(f, s)
+    if o != s:
+        open(f, 'w', encoding='utf-8').write(o)
