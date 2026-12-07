@@ -1,7 +1,7 @@
 """Site fixes from the 7 Dec 2026 store review (idempotent; run from the repo root after any rebuild):
 - p-*.html: the 'What is in the vial' spec table collapsed to one letter per line on desktop, because the
   section's .spec class also matched the vial-diagram .spec rule (430px column, 640px max width)
-- shop.html: each family's sold-out list folds into one 'Sold out for now' line you open
+- shop.html: short hero; 2 columns on phones; each family's sold-out list folds into one 'Sold out for now' line you open
 - c-*.html: the buy button under the intro shows the 1-vial price, not the 10+ price"""
 import glob, re
 
@@ -17,11 +17,18 @@ for f in glob.glob('p-*.html'):
 
 s = open('shop.html', encoding='utf-8').read()
 if MARK not in s:
+    s = s.replace('<h1>Research peptides in Canada.<span>Four families. Every price in the open.</span></h1><p class="lede">Every vial ships from Vancouver, tested lot by lot. Cheaper at 5 and at 10, and the same price for everyone.</p>',
+                  '<h1>Shop all 19.<span>Cheaper at 5 and at 10.</span></h1><p class="lede">Tested lot by lot. Shipped from Vancouver.</p>')
+    s = s.replace('</head>', MARK.replace('rx-fix-1207', 'rx-fix-1207h') + '@media (max-width:860px){.shoph .trio{display:none}.shoph .w{padding-top:28px;padding-bottom:20px;min-height:0}}</style></head>', 1)
     s = s.replace("'<div class=\"sold\"><h3>Sold out for now<span>'+so.length+'</span></h3>",
                   "'<details class=\"sold\"><summary class=\"soldh\"><h3>Sold out for now<span>'+so.length+'</span></h3><em>Join a waitlist</em></summary>")
     s = s.replace("</details></li>').join('')+'</ul></div>':'')", "</details></li>').join('')+'</ul></details>':'')")
     s = s.replace("if(d.tagName==='DETAILS'&&d.open){", "if(d.tagName==='DETAILS'&&d.open&&!d.classList.contains('sold')){")
-    s = s.replace('</head>', MARK + '.soldh{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:16px}'
+    s = s.replace("<h3>Sold out for now<span>'+so.length+'</span></h3><em>", "<h3>Sold out for now<span>'+so.length+' other '+(so.length>1?'sizes and compounds':'item')+'</span></h3><em>")
+    s = s.replace('loading="lazy" width="800" height="1000"></div><h3>', 'width="800" height="1000"></div><h3>')
+    s = s.replace('</head>', MARK + '@media (max-width:560px){.shelf3{grid-template-columns:1fr 1fr;gap:32px 12px}.it3 .st{height:190px}.it3 h3{font-size:17px}.it3 .pk3{display:none}.it3 .addb{font-size:14px;padding:0 12px;gap:6px}.it3 .addb span:first-child{white-space:nowrap}}'
+                  '.soldh h3 span{margin-left:10px;font:400 13px Inter;color:#5d6069}'
+                  '.soldh{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:16px}'
                   '.soldh::-webkit-details-marker{display:none}.soldh h3{margin:0}.soldh em{font-style:normal;font-size:14px;text-decoration:underline;text-underline-offset:4px}'
                   'details.sold[open] .soldh em{display:none}</style></head>', 1)
     open('shop.html', 'w', encoding='utf-8').write(s)
@@ -35,5 +42,6 @@ for f in glob.glob('c-*.html'):
     name, price = P[slug]
     s2 = re.sub(r'(<p class="acts hcta"[^>]*><a class="btn btn-bone" href="(?:p-[^"]+|price-list[^"]*)">)[^<]*(</a>)',
                 lambda m: m.group(1) + (('Buy %s, $%d a vial' if 'href="p-' in m.group(1) else 'See %s on the price list, $%d a vial') % (name, price)) + m.group(2), s)
+    s2 = re.sub(r'(<a class="btn btn-ink" href="p-%s\.html">View [^<]*?), from \$\d+(</a>)' % re.escape(slug), r'\g<1>, $%d a vial\g<2>' % price, s2)
     if s2 != s: open(f, 'w', encoding='utf-8').write(s2)
 print('ok')

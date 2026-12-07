@@ -38,7 +38,7 @@ CSS = """<style>
 .sf-c:hover{border-color:#bdb9b1}
 .sf-c a{color:inherit;text-decoration:none;display:flex;flex-direction:column;flex:1}
 .sf-c .im{aspect-ratio:4/5;background:var(--imbg,#efede8);display:grid;place-items:center;overflow:hidden}
-.sf-c .im img{width:100%;height:100%;object-fit:cover}
+.sf-c .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transform-origin:50% 54%;transition:transform .25s}.sf-c:hover .im img{transform:scale(1.16)}
 .sf-c .bd{padding:14px 14px 0;display:flex;flex-direction:column;gap:4px;flex:1}
 .sf-c .nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .sf-c b{font:600 17px Inter}
@@ -83,7 +83,7 @@ body = f"""{CSS}
 </div><div class="vis trio" aria-hidden="true"><img src="v/tb-500.webp" alt="" width="800" height="1000"><img src="v/bpc-157.webp" alt="" width="800" height="1000"><img src="v/kpv.webp" alt="" width="800" height="1000"></div></div></section>
 <section class="sf-shop" id="shop"><div class="sf-top"><h2>Shop<span>19 compounds</span></h2><div class="sf-f" role="group" aria-label="Filter by family">{filters}</div></div>
 <ul class="sf-g" id="sfg"></ul>
-<p class="sf-soon">Also on the price list: MT-2 and PT-141. <a href="price-list.html#rx-04">See their prices</a></p></section>
+</section>
 <section class="sf-ladder"><h3>Buy more, pay less.<span>Every compound gets cheaper per vial.</span></h3><div><strong>$85</strong><small>1 to 4 vials of BPC-157</small></div><div><strong>$80</strong><small>each for 5 or more</small></div><div><strong>$75</strong><small>each for 10 or more</small></div></section>
 """
 body += faq
