@@ -360,3 +360,25 @@ for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
     o = r16(f, s)
     if o != s:
         open(f, 'w', encoding='utf-8').write(o)
+
+
+# ---- Round 17 (judge v16 = 8/10): phone product page leads with the photo and price ----
+R17_PDP = """<style id="rx-r17p">@media (max-width:860px){.phero .w{padding-top:0!important}.phero .stage{height:calc(100vw - 8px)!important;padding:0!important}.phero .vial{height:calc(100vw - 16px)!important;width:auto!important}
+.buy{display:flex;flex-direction:column}.buy .crumb{order:0}.buy .fam{order:1}.buy h1{order:2}.buy .tiers{order:3}.buy .brow{order:4}.buy .payl{order:5}.buy .lede{order:6;margin-top:18px}.buy .lotp{order:7}.buy .earn{order:8}.buy .ruo{order:9}}</style>"""
+R17 = """<style id="rx-r17">.sf-c b{font-size:18px!important}@media (max-width:860px){.sf-c b{font-size:16px!important}}</style>"""
+
+
+def r17(f, s):
+    if 'id="rx-r17"' in s:
+        return s
+    s = s.replace('</head>', R17 + '\n</head>', 1)
+    if f.startswith('p-'):
+        s = s.replace('</head>', R17_PDP + '\n</head>', 1)
+    return s
+
+
+for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
+    s = open(f, encoding='utf-8').read()
+    o = r17(f, s)
+    if o != s:
+        open(f, 'w', encoding='utf-8').write(o)

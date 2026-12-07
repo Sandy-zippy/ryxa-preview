@@ -19,7 +19,7 @@ FAMS = [('rx-01', 'Repair & recovery', 6, 'bpc-157'), ('rx-02', 'Metabolic & lon
         ('rx-03', 'Cognitive', 3, 'semax'), ('rx-04', 'Aesthetic & wellness', 3, 'ghk-cu')]
 
 CSS = """<style>
-.sf-hero{background:var(--ink);color:var(--bone)}
+.sf-hero{background:var(--ink);color:var(--bone);overflow:hidden}
 .sf-hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:48px var(--pad) 56px;min-height:0}
 .sf-hero h1{font:700 clamp(36px,4.2vw,60px)/1.02 Archivo;font-stretch:112%;letter-spacing:-.02em}
 .sf-hero h1 span{display:block;font-weight:300;color:var(--silver)}
@@ -50,7 +50,7 @@ CSS = """<style>
 .sf-ladder div{font:500 15px Inter}.sf-ladder div strong{display:block;font:600 26px 'IBM Plex Mono',monospace}
 .sf-ladder div small{color:#6c6f76;font-size:13px}
 @media (max-width:1100px){.sf-fam ul{grid-template-columns:1fr 1fr}}
-@media (max-width:860px){.sf-hero .w{grid-template-columns:1fr;padding-top:32px;gap:24px;padding-bottom:36px}.sf-hero .vis{order:2;height:290px}.sf-hero .vis img{margin:0 -40px}.sf-hero p.l{margin:12px 0 20px;font-size:16px}
+@media (max-width:860px){.sf-hero .w{grid-template-columns:1fr;padding-top:32px;gap:24px;padding-bottom:36px}.sf-hero .vis{order:2;height:250px;max-width:100%;overflow:visible;justify-content:center}.sf-hero .vis img{margin:0 -34px;height:100%;width:auto}.sf-hero p.l{margin:12px 0 20px;font-size:16px}
 .sf-shop,.sf-fam,.sf-proof{padding:40px var(--pad)}.sf-fam ul{gap:10px}.sf-fam li a{padding:16px;height:150px}.sf-fam li a span{max-width:none}.sf-fam li a{height:112px!important}.sf-fam li a span{max-width:none!important}.sf-fam li a img{display:none}.sf-fam li a i{left:auto;right:14px;bottom:10px}
 .sf-proof{grid-template-columns:1fr;gap:28px}.sf-ladder{grid-template-columns:1fr 1fr 1fr}.sf-ladder h3{grid-column:1/-1}}
 </style>"""
