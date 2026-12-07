@@ -71,10 +71,6 @@ body = f"""{CSS}
 <p class="sf-more"><a class="btn btn-ink" href="shop.html">Shop all 19 compounds</a></p>
 </section>
 <section class="sf-fam"><div class="sf-top"><h2>Shop by family</h2></div><ul>{tiles}</ul></section>
-<section class="sf-proof"><div><h3>A lab report for every lot</h3><p>Each lot is tested for identity and purity before it ships. The report is matched to the lot number.</p><a href="lab-results.html">See the lab results</a></div>
-<div><h3>Reports free to members</h3><p>A free member account opens both certificates for the lot you receive.</p><a href="members.html">Join free</a></div>
-<div><h3>Shipped from Vancouver</h3><p>Orders before 2 PM Pacific, Monday to Thursday, are packed the same day. Canada only.</p><a href="shipping.html">Shipping details</a></div></section>
-<section class="sf-ladder"><h3>Buy more, pay less.<span>Example: BPC-157, per vial.</span></h3><div><strong>$85</strong><small>1 to 4 vials of BPC-157</small></div><div><strong>$80</strong><small>each for 5 or more</small></div><div><strong>$75</strong><small>each for 10 or more</small></div></section>
 """
 body += faq
 
