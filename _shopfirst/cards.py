@@ -204,7 +204,6 @@ for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
 
 # ---- Round 10 (judge v9 = 8/10): 3-across shop with a filler tile, tighter crop, calmer buy box ----
 R10_SHOP = """<style id="rx-r10s">
-@media (min-width:1101px){.famb .sf-g,.famb .sf-g.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sf-x{grid-column:span var(--k,1);border:1px dashed #bdb9b1;border-radius:6px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:28px;color:var(--ink)}
 .sf-x b{font:700 22px/1.15 Archivo;font-stretch:108%}.sf-x span{color:#5d6069;font-size:15px}
 .sf-x a{color:var(--ink);font:600 15px Inter;text-underline-offset:4px}
@@ -212,7 +211,7 @@ R10_SHOP = """<style id="rx-r10s">
 @media (max-width:860px){#fseg{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:48px}#fseg::-webkit-scrollbar{display:none}#fseg button{flex:none}}
 </style>"""
 R10_PDP = """<style id="rx-r10p">.thumbs,.lz{display:none!important}.earn{font-size:13px!important;margin:12px 0 0!important}</style>"""
-R10_ALL = """<style id="rx-r10">.sf-c .im img{transform:scale(1.3)!important;transform-origin:50% 60%!important}.sf-c:hover .im img{transform:scale(1.34)!important}</style>"""
+R10_ALL = """<style id="rx-r10"></style>"""
 
 
 def r10(f, s):
@@ -224,7 +223,7 @@ def r10(f, s):
     if f == 'shop.html':
         s = s.replace('</head>', R10_SHOP + '\n</head>', 1)
         s = s.replace("'<ul class=\"sf-g'+(ph.length%3===1?'':' c3')+'\">'+ph.map(RX_CARD).join('')+",
-                      "'<ul class=\"sf-g c3\">'+ph.map(RX_CARD).join('')+(ph.length%3?'<li class=\"sf-x\" style=\"--k:'+(3-ph.length%3)+'\"><b>Compare all 19.</b><span>Every compound and every price on one page.</span><a href=\"price-list.html\">See the price list</a></li>':'')+", 1)
+                      "'<ul class=\"sf-g c3\">'+ph.map(RX_CARD).join('')+(ph.length%4?'<li class=\"sf-x\" style=\"--k:'+(4-ph.length%4)+'\"><b>Compare all 19.</b><span>Every compound and every price on one page.</span><a href=\"price-list.html\">See the price list</a></li>':'')+", 1)
         if 'class="sf-x"' not in s:
             raise SystemExit('filler tile not placed')
     if f.startswith('p-'):
