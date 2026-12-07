@@ -37,7 +37,7 @@ CSS = """<style>
 .sf-fam li a span{position:relative;z-index:1;display:block;max-width:60%}
 .sf-fam li a:hover{background:var(--graphite)}
 .sf-fam b{font:700 19px/1.15 Archivo;font-stretch:108%;display:block}.sf-fam small{display:block;margin-top:6px;font:400 13px 'IBM Plex Mono',monospace;color:var(--silver)}
-.sf-fam img{position:absolute;right:-34px;bottom:-70px;width:200px;max-width:none;height:auto}
+.sf-fam li a i{position:absolute;right:20px;bottom:18px;font:400 26px Inter;font-style:normal;color:#9AA8CF;transition:transform .15s}.sf-fam li a:hover i{transform:translateX(4px)}.sf-fam li a{height:150px!important;border-top:3px solid #9AA8CF}
 .sf-proof{background:var(--ink);color:var(--bone);padding:56px var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .sf-proof h3{font:700 20px Archivo;font-stretch:108%}.sf-proof p{margin:10px 0 0;color:#c9c7c2;font-size:15px;max-width:34ch}
 .sf-proof a{color:var(--bone);display:inline-block;margin-top:12px;font:600 14px Inter;text-underline-offset:4px}
@@ -48,7 +48,7 @@ CSS = """<style>
 .sf-ladder div small{color:#6c6f76;font-size:13px}
 @media (max-width:1100px){.sf-fam ul{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.sf-hero .w{grid-template-columns:1fr;padding-top:32px;gap:24px;padding-bottom:36px}.sf-hero .vis{order:2;height:210px}.sf-hero .vis img{margin:0 -40px}.sf-hero p.l{margin:12px 0 20px;font-size:16px}
-.sf-shop,.sf-fam,.sf-proof{padding:40px var(--pad)}.sf-fam ul{gap:10px}.sf-fam li a{padding:16px;height:150px}.sf-fam li a span{max-width:none}.sf-fam img{width:120px;right:-18px;bottom:-56px}
+.sf-shop,.sf-fam,.sf-proof{padding:40px var(--pad)}.sf-fam ul{gap:10px}.sf-fam li a{padding:16px;height:150px}.sf-fam li a span{max-width:none}.sf-fam li a{height:120px!important}
 .sf-proof{grid-template-columns:1fr;gap:28px}.sf-ladder{grid-template-columns:1fr 1fr 1fr}.sf-ladder h3{grid-column:1/-1}}
 </style>"""
 
@@ -57,7 +57,7 @@ cards = """<script>
 g.innerHTML=F.map(s=>P.find(p=>p[0]===s)).filter(p=>p&&p[4]).map(RX_CARD).join('');})();
 </script>""" % ('[' + ','.join(f'"{x}"' for x in FEAT) + ']')
 
-tiles = ''.join(f'<li><a href="shop.html#{k}"><span><b>{n.replace("&", "&amp;")}</b><small>{c} compounds</small></span><img src="v/{v}.webp" alt="" loading="lazy" width="800" height="1000"></a></li>'
+tiles = ''.join(f'<li><a href="shop.html#{k}"><span><b>{n.replace("&", "&amp;")}</b><small>{c} compounds</small></span><i aria-hidden="true">&rarr;</i></a></li>'
                 for k, n, c, v in FAMS)
 
 body = f"""{CSS}
@@ -72,7 +72,7 @@ body = f"""{CSS}
 </section>
 <section class="sf-fam"><div class="sf-top"><h2>Shop by family</h2></div><ul>{tiles}</ul></section>
 <section class="sf-proof"><div><h3>A lab report for every lot</h3><p>Each lot is tested for identity and purity before it ships. The report is matched to the lot number.</p><a href="lab-results.html">See the lab results</a></div>
-<div><h3>The lot number is on the vial</h3><p>Check the number on your label against its report. Same number, same test.</p><a href="how-lot-numbers-work.html">How lot numbers work</a></div>
+<div><h3>Your lot, your report</h3><p>The vial you receive carries its lot number. Match it to its report on the lab results page.</p><a href="how-lot-numbers-work.html">How lot numbers work</a></div>
 <div><h3>Shipped from Vancouver</h3><p>Orders before 2 PM Pacific, Monday to Thursday, are packed the same day. Canada only.</p><a href="shipping.html">Shipping details</a></div></section>
 <section class="sf-ladder"><h3>Buy more, pay less.<span>Example: BPC-157, per vial.</span></h3><div><strong>$85</strong><small>1 to 4 vials of BPC-157</small></div><div><strong>$80</strong><small>each for 5 or more</small></div><div><strong>$75</strong><small>each for 10 or more</small></div></section>
 """

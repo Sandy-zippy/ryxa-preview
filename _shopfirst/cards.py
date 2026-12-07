@@ -118,7 +118,7 @@ R6_ALL = """<style id="rx-r6">.foot .ftrust{display:none}</style>"""
 R6_SHOP = """<style id="rx-r6s">
 .sf-wl{display:none}
 .wlall{padding:8px var(--pad) 56px;background:var(--bone)}
-.wlall .sold{border-top:1px solid #d9d6cf;padding-top:20px;margin:0}
+.wlall .sold{border-top:0;padding-top:20px;margin:0}
 .wlall .soldh h3{font:600 17px Inter}.wlall .soldh h3 span{display:none}
 .wlall .soldh em{font-family:Inter!important;text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600;border:0!important;padding:0!important;color:var(--ink)!important;text-decoration:underline!important;text-underline-offset:4px}
 @media (max-width:860px){#fseg{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}}
@@ -173,7 +173,8 @@ R7_PDP = """<style id="rx-r7p">
 .thumbs .t2{background-size:300%;background-position:50% 64%}
 .lz{position:absolute;inset:0;background:#121316 no-repeat;background-size:auto 135%;background-position:50% 62%;display:none;z-index:2;border-radius:6px}
 .stage.zm .lz{display:block}
-@media (max-width:860px){.stage{height:330px!important}.vial{height:300px!important}.thumbs{flex-direction:row;top:auto;transform:none;bottom:8px;left:8px}.thumbs button{width:48px;height:60px}}
+@media (max-width:860px){.stage{height:360px!important}.vial{height:340px!important}.thumbs{display:none}}
+.pdet .acc{max-width:none!important}
 </style>"""
 R7_JS = """<script>(function(){var st=document.getElementById('stage'),v=document.getElementById('vial');if(!st||!v)return;var u="url('"+v.getAttribute('src')+"')";
 var z=document.createElement('div');z.className='lz';z.style.backgroundImage=u;z.setAttribute('role','img');z.setAttribute('aria-label','Label close-up');st.appendChild(z);
