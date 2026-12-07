@@ -759,6 +759,17 @@ dl dd,dl dd.mono,.seq{min-width:0;overflow-wrap:anywhere}dl>div{min-width:0}
 </style>
 <style id="rx-r6">.foot .ftrust{display:none}</style>
 <style id="rx-r6p">.tiers li.on .p::before{display:none!important}.payl{margin:10px 0 0;font-size:14px;color:var(--silver)}.payl b{color:var(--bone);font-weight:600}</style>
+<meta id="rx-r7" name="rx-round" content="7"><style id="rx-r7c">.sf-c .im{background:#ECEBE6}.sf-c[data-f="RX-01"] .im{background:#E9EBF1}.sf-c[data-f="RX-02"] .im{background:#ECEBE6}.sf-c[data-f="RX-03"] .im{background:#E7E8EC}.sf-c[data-f="RX-04"] .im{background:#EFECE7}</style>
+<style id="rx-r7p">
+.call{display:none!important}
+.thumbs{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
+.thumbs button{width:64px;height:80px;padding:0;border:1px solid #34363c;border-radius:6px;background:#1E2024 center/cover no-repeat;cursor:pointer;opacity:.75}
+.thumbs button[aria-pressed=true]{border-color:#9AA8CF;opacity:1}
+.thumbs .t2{background-size:300%;background-position:50% 64%}
+.lz{position:absolute;inset:0;background:#121316 no-repeat;background-size:auto 135%;background-position:50% 62%;display:none;z-index:2;border-radius:6px}
+.stage.zm .lz{display:block}
+@media (max-width:860px){.stage{height:330px!important}.vial{height:300px!important}.thumbs{flex-direction:row;top:auto;transform:none;bottom:8px;left:8px}.thumbs button{width:48px;height:60px}}
+</style>
 </head><body class="hasbar" data-s="ghk-cu">
 <a class="skip" href="#main">Skip to the page</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mol" viewBox="-30 -24 60 58"><g stroke="#A3A6AD" stroke-linecap="round"><path d="M0 0L-17 -11" stroke-width="3.2"/><path d="M0 0L16 -10" stroke-width="3.2"/><path d="M0 0L0 17" stroke-width="3.2"/><path d="M0 17L9 26" stroke-width="2.2"/></g><circle cx="-17" cy="-11" r="7.4" fill="#F5F3EE"/><circle cx="16" cy="-10" r="6.4" fill="#9AA8CF"/><circle cx="0" cy="17" r="7" fill="#F5F3EE"/><circle cx="9" cy="26" r="3.8" fill="#A3A6AD"/><circle cx="0" cy="0" r="9.2" fill="#9AA8CF"/></symbol></svg>
@@ -873,4 +884,8 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
 draw();</script>
 <script src="store.js" defer></script>
 <script src="wa.js" defer></script>
+<script>(function(){var st=document.getElementById('stage'),v=document.getElementById('vial');if(!st||!v)return;var u="url('"+v.getAttribute('src')+"')";
+var z=document.createElement('div');z.className='lz';z.style.backgroundImage=u;z.setAttribute('role','img');z.setAttribute('aria-label','Label close-up');st.appendChild(z);
+var t=document.createElement('div');t.className='thumbs';t.innerHTML='<button type="button" class="t1" aria-pressed="true" aria-label="Whole vial"></button><button type="button" class="t2" aria-pressed="false" aria-label="Label close-up"></button>';
+[].forEach.call(t.children,function(b,i){b.style.backgroundImage=u;b.onclick=function(){st.classList.toggle('zm',i===1);[].forEach.call(t.children,function(x){x.setAttribute('aria-pressed',x===b)})}});st.appendChild(t)})();</script>
 </body></html>

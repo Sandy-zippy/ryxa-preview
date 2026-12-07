@@ -156,3 +156,46 @@ for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
     o = r6(f, s)
     if o != s:
         open(f, 'w', encoding='utf-8').write(o)
+
+
+# ---- Round 7 (judge v6 = 7/10): even grid, roomier card photos, product page second view ----
+R7_SHOP = """<style id="rx-r7s">
+@media (min-width:1001px){.famb{grid-template-columns:1fr!important}.famb header{position:static!important;display:flex!important;align-items:baseline;gap:14px;flex-wrap:wrap}.famb header h2 span{display:inline!important;margin-left:10px!important}.famb header p{display:none!important}}
+.famb .sf-g,.famb .sf-g.c3{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.famb .sf-g,.famb .sf-g.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.famb .sf-g,.famb .sf-g.c3{grid-template-columns:1fr 1fr}}
+</style>"""
+R7_PDP = """<style id="rx-r7p">
+.call{display:none!important}
+.thumbs{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
+.thumbs button{width:64px;height:80px;padding:0;border:1px solid #34363c;border-radius:6px;background:#1E2024 center/cover no-repeat;cursor:pointer;opacity:.75}
+.thumbs button[aria-pressed=true]{border-color:#9AA8CF;opacity:1}
+.thumbs .t2{background-size:300%;background-position:50% 64%}
+.lz{position:absolute;inset:0;background:#121316 no-repeat;background-size:auto 135%;background-position:50% 62%;display:none;z-index:2;border-radius:6px}
+.stage.zm .lz{display:block}
+@media (max-width:860px){.stage{height:330px!important}.vial{height:300px!important}.thumbs{flex-direction:row;top:auto;transform:none;bottom:8px;left:8px}.thumbs button{width:48px;height:60px}}
+</style>"""
+R7_JS = """<script>(function(){var st=document.getElementById('stage'),v=document.getElementById('vial');if(!st||!v)return;var u="url('"+v.getAttribute('src')+"')";
+var z=document.createElement('div');z.className='lz';z.style.backgroundImage=u;z.setAttribute('role','img');z.setAttribute('aria-label','Label close-up');st.appendChild(z);
+var t=document.createElement('div');t.className='thumbs';t.innerHTML='<button type="button" class="t1" aria-pressed="true" aria-label="Whole vial"></button><button type="button" class="t2" aria-pressed="false" aria-label="Label close-up"></button>';
+[].forEach.call(t.children,function(b,i){b.style.backgroundImage=u;b.onclick=function(){st.classList.toggle('zm',i===1);[].forEach.call(t.children,function(x){x.setAttribute('aria-pressed',x===b)})}});st.appendChild(t)})();</script>"""
+R7_CARD = """<style id="rx-r7c">.sf-c .im{background:#ECEBE6}.sf-c[data-f="RX-01"] .im{background:#E9EBF1}.sf-c[data-f="RX-02"] .im{background:#ECEBE6}.sf-c[data-f="RX-03"] .im{background:#E7E8EC}.sf-c[data-f="RX-04"] .im{background:#EFECE7}</style>"""
+
+
+def r7(f, s):
+    if 'id="rx-r7"' in s:
+        return s
+    s = s.replace('</head>', '<meta id="rx-r7" name="rx-round" content="7">' + R7_CARD + '\n</head>', 1)
+    if f == 'shop.html':
+        s = s.replace('</head>', R7_SHOP + '\n</head>', 1)
+    if f.startswith('p-'):
+        s = s.replace('</head>', R7_PDP + '\n</head>', 1)
+        s = s.replace('</body>', R7_JS + '\n</body>', 1)
+    return s
+
+
+for f in ['index.html', 'shop.html'] + sorted(glob.glob('p-*.html')):
+    s = open(f, encoding='utf-8').read()
+    o = r7(f, s)
+    if o != s:
+        open(f, 'w', encoding='utf-8').write(o)
