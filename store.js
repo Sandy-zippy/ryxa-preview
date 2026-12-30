@@ -286,7 +286,29 @@
         if (res.json.bond) main.insertBefore(bondPanel(res.json.bond), sec);
         $('so').addEventListener('click', function () { call('/members/signout', { method: 'POST' }).then(function () { location.href = location.pathname; }); });
         if (q === 'ok') sec.scrollIntoView();
+        supplierReports(sec);
       });
+    });
+  }
+
+  /* Reports issued to our supplier for its own batches. Listed apart from RYXA lots. */
+  function supplierReports(after) {
+    call('/supplier-reports').then(function (c) {
+      if (!c.ok || !Array.isArray(c.json) || !c.json.length) return;
+      var sec = document.createElement('section');
+      sec.className = 'sec';
+      sec.id = 'supplier-reports';
+      sec.innerHTML = '<div class="head"><h2>Supplier test reports.<span>In our supplier\u2019s name.</span></h2></div>' +
+        '<p>These reports belong to our supplier and cover the batch shown. Your vial may come from a different lot, so check the number on your label.</p>' +
+        '<ul style="list-style:none;padding:0;margin:24px 0 0">' + c.json.map(function (x) {
+          return '<li id="supplier-' + esc(x.slug) + '" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid rgba(128,130,136,.35)"><span><b>' + esc(x.product) + '</b><br>' +
+            esc(x.supplier) + ', batch <span class="mono">' + esc(x.batch) + '</span>. Tested by ' + esc(x.lab) + '. ' + esc(x.covers) + '.</span>' +
+            '<a href="' + API + '/supplier-reports/' + encodeURIComponent(x.slug) + '/file" target="_blank" rel="noopener">Open report</a></li>';
+        }).join('') + '</ul>';
+      after.parentNode.insertBefore(sec, after.nextSibling);
+      var want = new URLSearchParams(location.search).get('report');
+      var row = want && document.getElementById('supplier-' + want);
+      if (row) row.scrollIntoView({ block: 'center' });
     });
   }
 
