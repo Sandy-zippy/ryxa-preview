@@ -1,23 +1,14 @@
 #!/usr/bin/env python3
-"""Adds the supplier's test report to the 15 products it matches (idempotent).
+"""Puts the test reports listed in R on their pages, and takes any other report block off (idempotent).
 
 usage: patch.py <site folder>   Works on any copy of the site. Stops before writing
-anything if a page does not look as expected. Data mirrors SupplierReports.php.
-Not covered on purpose: GHK-Cu, MOTS-c, CJC-1295 no DAC (report is for another size)
-and CJC-1295 with DAC (no report).
+anything if a page does not look as expected. R mirrors SupplierReports.php.
+R is empty: the first set was taken down and RYXA is sending new reports.
 """
-import os, sys
+import glob, os, sys
 
 A, P, S = 'Amount only, no purity result', 'Amount and purity', 'Sterility only, no amount or purity result'
-R = {
- 'bpc-157': ('10 mg', '10242025B2', P), 'tb-500': ('10 mg', '10292025T5', P),
- 'bpc-157-tb-500': ('10 + 10 mg', '12272025T2', A), 'kpv': ('10 mg', '11012025P4', P),
- 'glow': ('70 mg', '03012026G8', A), 'klow': ('80 mg', '12182025E3', A),
- 'retatrutide': ('10 mg', '09242026M3', S), 'tesamorelin': ('10 mg', '09242026T8', S),
- 'nad': ('500 mg', '11262025G8', A), 'epitalon': ('10 mg', '03032026E10', P),
- 'semax': ('10 mg', '10242025S4', P), 'selank': ('10 mg', '10272025S7', P),
- 'dsip': ('10 mg', '03012026D9', P), 'mt-2': ('10 mg', '12182025E3', P), 'pt-141': ('10 mg', '09182025P2', P),
-}
+R = {}  # slug: (size, batch, covers). The first 15 were taken down on 31 Dec 2026; new reports go here.
 NOPAGE = ('mt-2', 'pt-141')  # no product page: the report goes on the compound page
 OPEN, CLOSE = '<!--rx-supplier-->', '<!--/rx-supplier-->'
 
@@ -63,12 +54,15 @@ def once(s, a, f):
 
 def main(root):
     out = {}
-    for slug in R:
-        f = os.path.join(root, ('c-' if slug in NOPAGE else 'p-') + slug + '.html')
+    for f in sorted(glob.glob(os.path.join(root, '[pc]-*.html'))):
         s = open(f, encoding='utf-8', newline='').read()
         if OPEN in s:
+            once(s, OPEN, f); once(s, CLOSE, f)
             i, j = s.index(OPEN), s.index(CLOSE) + len(CLOSE)
-            s = s[:i] + s[j:]
+            out[f] = s[:i] + s[j:]
+    for slug in R:
+        f = os.path.join(root, ('c-' if slug in NOPAGE else 'p-') + slug + '.html')
+        s = out.get(f) or open(f, encoding='utf-8', newline='').read()
         a = ('<section class="sec ink"><div class="two"><h2>About ' if slug in NOPAGE
              else '<section class="sec bone"><div class="head"><h2>Also in ')
         once(s, a, f)
